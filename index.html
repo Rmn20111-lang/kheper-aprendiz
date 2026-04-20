@@ -1,0 +1,2956 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#6B3EA0" />
+<meta name="description" content="KHEPER — Quiz Maçônico do Aprendiz | Loja Simbólica Ptah Nº 31 | R.A.P.M.M." />
+<title>KHEPER — Caminho do Aprendiz | Ptah Nº 31</title>
+
+<!-- PWA manifest embutido -->
+<link rel="manifest" href="data:application/manifest+json;charset=utf-8;base64,ewogICJuYW1lIjogIktIRVBFUiAtIENhbWluaG8gZG8gQXByZW5kaXoiLAogICJzaG9ydF9uYW1lIjogIktoZXBlciIsCiAgImxhbmciOiAicHQtQlIiLAogICJzdGFydF91cmwiOiAiLi8iLAogICJkaXNwbGF5IjogInN0YW5kYWxvbmUiLAogICJiYWNrZ3JvdW5kX2NvbG9yIjogIiNGNUVGRTAiLAogICJ0aGVtZV9jb2xvciI6ICIjNkIzRUEwIiwKICAiZGVzY3JpcHRpb24iOiAiUXVpeiBkbyBBcHJlbmRpeiBNYWNvbmljbyAtIExvamEgUHRhaCBuMzEiLAogICJpY29ucyI6IFsKICAgIHsgInNyYyI6ICJpY29uLnBuZyIsICJzaXplcyI6ICIxOTJ4MTkyIiwgInR5cGUiOiAiaW1hZ2UvcG5nIiB9CiAgXQp9" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;700&family=Noto+Sans+Egyptian+Hieroglyphs&display=swap" rel="stylesheet">
+
+<style>
+  /* ==========================
+     TEMAS — claro (default) e escuro
+     Cores extraídas do Selo da Loja Ptah n°31:
+       Violeta:    #6B3EA0
+       Dourado:    #E8B31C
+       Papiro:     #F5EFE0
+  ========================== */
+  :root[data-theme="claro"]{
+    --fundo: #F5EFE0;
+    --fundo-2: #EBE0C5;
+    --painel: #FBF6E8;
+    --painel-2: #F0E6CB;
+    --texto: #2A1D3F;
+    --texto-suave: #5D4B7A;
+    --texto-claro: #7C6BA0;
+    --violeta: #6B3EA0;
+    --violeta-claro: #8B5FC0;
+    --violeta-escuro: #4A2670;
+    --dourado: #C9940B;
+    --dourado-claro: #E8B31C;
+    --dourado-escuro: #8A6608;
+    --borda: #D4C7A8;
+    --borda-forte: #B69E6B;
+    --acerto: #2F6B3E;
+    --erro: #8B2E2E;
+    --sombra: rgba(74,38,112,0.15);
+    --sombra-forte: rgba(74,38,112,0.30);
+    --hieroglifo-opacidade: 0.06;
+  }
+  :root[data-theme="escuro"]{
+    --fundo: #0a0a14;
+    --fundo-2: #12121f;
+    --painel: #1a1628;
+    --painel-2: #221c38;
+    --texto: #E8DCC0;
+    --texto-suave: #C9A961;
+    --texto-claro: #948468;
+    --violeta: #8B5FC0;
+    --violeta-claro: #B086D8;
+    --violeta-escuro: #4A2670;
+    --dourado: #E8B31C;
+    --dourado-claro: #F0D27A;
+    --dourado-escuro: #8A6608;
+    --borda: #3a2c5a;
+    --borda-forte: #6b3ea0;
+    --acerto: #6FAEAA;
+    --erro: #d88;
+    --sombra: rgba(0,0,0,0.6);
+    --sombra-forte: rgba(0,0,0,0.85);
+    --hieroglifo-opacidade: 0.04;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html, body{
+    min-height: 100vh;
+    font-family: 'Cormorant Garamond', Garamond, serif;
+    color: var(--texto);
+    background: var(--fundo);
+    background-attachment: fixed;
+    overflow-x: hidden;
+    transition: background .4s ease, color .4s ease;
+  }
+
+  /* Fundo com hieróglifos sutis */
+  body::before{
+    content: "𓂀 𓋹 𓊽 𓁹 𓇳 𓎛 𓅓 𓀀 𓃭 𓃀 𓆣 𓊪 𓏏 𓆑 𓇋 𓏤 𓍝 𓌃 𓎼 𓈖 𓂀 𓋹 𓊽 𓁹 𓇳 𓎛";
+    position: fixed;
+    inset: 0;
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    font-size: 2.5rem;
+    color: var(--violeta);
+    opacity: var(--hieroglifo-opacidade);
+    letter-spacing: 2rem;
+    line-height: 4rem;
+    word-spacing: 2rem;
+    pointer-events: none;
+    z-index: 0;
+    padding: 2rem;
+    overflow: hidden;
+  }
+
+  .wrap{
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 2rem 1.2rem 4rem;
+  }
+
+  /* ====== BARRA DE TOPO (controles) ====== */
+  .topbar{
+    display: flex;
+    justify-content: flex-end;
+    gap: .5rem;
+    margin-bottom: .5rem;
+  }
+  .iconbtn{
+    background: var(--painel);
+    border: 1px solid var(--borda-forte);
+    color: var(--violeta);
+    width: 2.4rem;
+    height: 2.4rem;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all .2s ease;
+  }
+  .iconbtn:hover{
+    background: var(--violeta);
+    color: var(--dourado-claro);
+    transform: rotate(15deg);
+  }
+
+  /* ====== CABEÇALHO + SELO ====== */
+  header{
+    text-align: center;
+    padding: 1rem 0 1.4rem;
+    border-bottom: 2px solid var(--dourado);
+    margin-bottom: 2rem;
+    position: relative;
+  }
+
+  /* Selo SVG estilizado da Loja */
+  .selo-loja{
+    width: 140px;
+    height: 140px;
+    margin: 0 auto .5rem;
+    display: block;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 18px var(--sombra));
+  }
+
+  header h1{
+    font-family: 'Cinzel', serif;
+    font-weight: 800;
+    letter-spacing: .35rem;
+    font-size: clamp(1.8rem, 4.5vw, 2.6rem);
+    color: var(--violeta);
+    margin-top: .4rem;
+    text-shadow: 0 2px 4px var(--sombra);
+  }
+
+  header .subtitulo{
+    font-style: italic;
+    color: var(--texto-suave);
+    font-size: 1rem;
+    letter-spacing: .08rem;
+    margin-top: .3rem;
+  }
+
+  header .loja-info{
+    font-family: 'Cinzel', serif;
+    font-size: .7rem;
+    letter-spacing: .25rem;
+    color: var(--dourado);
+    margin-top: .6rem;
+  }
+
+  /* Divisor com hieróglifo central */
+  .divisor{
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    margin: 1.2rem 0;
+    color: var(--dourado);
+  }
+  .divisor::before, .divisor::after{
+    content:"";
+    flex:1;
+    height:2px;
+    background: linear-gradient(90deg, transparent, var(--dourado), transparent);
+  }
+  .divisor span{
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    font-size: 1.4rem;
+  }
+
+  /* ====== PAINÉIS ====== */
+  .painel{
+    background: linear-gradient(180deg, var(--painel), var(--painel-2));
+    border: 2px solid var(--dourado);
+    border-radius: 8px;
+    padding: 1.8rem 1.6rem;
+    box-shadow: 0 12px 40px var(--sombra), inset 0 0 30px rgba(232,179,28,0.04);
+    position: relative;
+  }
+  .painel::before, .painel::after{
+    content: "𓋹";
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    position: absolute;
+    color: var(--dourado);
+    font-size: 1.2rem;
+    opacity: .8;
+  }
+  .painel::before{ top: .5rem; left: .7rem; }
+  .painel::after{  bottom: .5rem; right: .7rem; }
+
+  /* ====== TELA INICIAL ====== */
+  .intro-texto{
+    font-size: 1.1rem;
+    line-height: 1.7;
+    color: var(--texto);
+    margin-bottom: 1.2rem;
+  }
+  .intro-texto em{ color: var(--violeta); font-style: normal; font-weight: 600; }
+  .intro-texto strong{ color: var(--dourado-escuro); }
+
+  .nome-jogador-wrap{
+    display: flex;
+    gap: .6rem;
+    margin: 1rem 0;
+    flex-wrap: wrap;
+  }
+  .nome-jogador-wrap input{
+    flex: 1;
+    min-width: 200px;
+    background: var(--fundo);
+    border: 1px solid var(--borda-forte);
+    color: var(--texto);
+    padding: .7rem 1rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    border-radius: 4px;
+  }
+  .nome-jogador-wrap input:focus{
+    outline: none;
+    border-color: var(--violeta);
+    box-shadow: 0 0 0 3px rgba(107,62,160,0.15);
+  }
+
+  .niveis-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: .8rem;
+    margin-top: 1.2rem;
+  }
+
+  .btn-nivel{
+    background: linear-gradient(180deg, var(--fundo), var(--fundo-2));
+    border: 2px solid var(--borda-forte);
+    color: var(--texto);
+    padding: 1rem .8rem;
+    font-family: 'Cinzel', serif;
+    font-size: .85rem;
+    letter-spacing: .12rem;
+    cursor: pointer;
+    transition: all .25s ease;
+    position: relative;
+    border-radius: 6px;
+    text-align: center;
+  }
+  .btn-nivel:hover:not(:disabled){
+    background: linear-gradient(180deg, var(--violeta-claro), var(--violeta));
+    border-color: var(--dourado);
+    color: var(--fundo);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--sombra-forte);
+  }
+  .btn-nivel:hover:not(:disabled) .tema,
+  .btn-nivel:hover:not(:disabled) .num{ color: var(--dourado-claro); }
+  .btn-nivel:disabled{
+    opacity: .55;
+    cursor: not-allowed;
+    background: var(--fundo);
+  }
+  .btn-nivel .num{
+    display:block;
+    font-size:1.4rem;
+    color: var(--violeta);
+    font-weight: 800;
+    margin-bottom:.2rem;
+    transition: color .25s;
+  }
+  .btn-nivel .tema{
+    font-size: .8rem;
+    display:block;
+    color: var(--texto-suave);
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    letter-spacing: 0;
+    transition: color .25s;
+  }
+  .btn-nivel.completo{
+    border-color: var(--dourado);
+    background: linear-gradient(180deg, #FFF7DD, #F0E6CB);
+  }
+  :root[data-theme="escuro"] .btn-nivel.completo{
+    background: linear-gradient(180deg, #1a1a32, #0a0a20);
+  }
+  .btn-nivel.completo::after{
+    content: "𓊽";
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    position: absolute;
+    top: 4px; right: 6px;
+    color: var(--dourado);
+    font-size: .9rem;
+  }
+  .btn-nivel .cadeado{
+    position: absolute;
+    top: 4px; right: 6px;
+    font-size: .9rem;
+    color: var(--texto-claro);
+  }
+  .btn-nivel .recorde{
+    display: block;
+    font-size: .7rem;
+    color: var(--dourado);
+    font-style: italic;
+    margin-top: .3rem;
+    letter-spacing: .05rem;
+  }
+
+  /* ====== TELA DE JOGO ====== */
+  .jogo-header{
+    display:flex;
+    justify-content: space-between;
+    align-items:center;
+    margin-bottom: 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .info-nivel{
+    font-family: 'Cinzel', serif;
+    letter-spacing: .2rem;
+    color: var(--violeta);
+    font-size: 1rem;
+  }
+  .info-nivel small{
+    display:block;
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: .9rem;
+    color: var(--texto-suave);
+    letter-spacing: .05rem;
+    margin-top: .15rem;
+  }
+
+  /* Timer (cronômetro circular) */
+  .timer-wrap{
+    display:flex;
+    align-items:center;
+    gap:.6rem;
+  }
+  .timer-svg{ width:56px; height:56px; transform: rotate(-90deg); }
+  .timer-bg{ stroke: var(--borda); fill: transparent; }
+  .timer-fg{
+    stroke: var(--violeta);
+    fill: transparent;
+    stroke-linecap: round;
+    transition: stroke-dashoffset .95s linear, stroke .3s;
+  }
+  .timer-num{
+    font-family: 'Cinzel', serif;
+    font-size: 1.2rem;
+    color: var(--violeta);
+    min-width: 2ch;
+    text-align:center;
+    font-weight: 600;
+  }
+  .timer-fg.aviso{ stroke: var(--dourado); }
+  .timer-fg.critico{ stroke: var(--erro); animation: pulse .8s infinite; }
+  @keyframes pulse{
+    0%,100%{ opacity:1; }
+    50%{ opacity:.45; }
+  }
+
+  /* Progresso (10 escaravelhos) */
+  .progresso{
+    display:flex;
+    gap: .35rem;
+    justify-content: center;
+    margin: .6rem 0 1.2rem;
+    flex-wrap: wrap;
+  }
+  .esc{
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: var(--fundo);
+    border: 1px solid var(--borda-forte);
+    display:inline-flex;
+    align-items:center; justify-content:center;
+    font-size: .75rem;
+    color: var(--texto-suave);
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+  }
+  .esc.feita{ background: var(--acerto); border-color: var(--acerto); color: white; }
+  .esc.errada{ background: var(--erro); border-color: var(--erro); color: white; }
+  .esc.atual{ border-color: var(--dourado); box-shadow: 0 0 12px var(--dourado); transform: scale(1.15); }
+
+  /* Pergunta */
+  .intro-pergunta{
+    font-style: italic;
+    color: var(--texto-suave);
+    border-left: 4px solid var(--dourado);
+    padding: .5rem 0 .5rem 1rem;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    background: rgba(232,179,28,0.05);
+    border-radius: 0 4px 4px 0;
+  }
+  .texto-pergunta{
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: var(--violeta);
+    font-size: 1.15rem;
+    line-height: 1.55;
+    margin-bottom: 1.2rem;
+    letter-spacing: .03rem;
+  }
+
+  .alternativas{
+    display:flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+
+  .alt{
+    text-align: left;
+    background: var(--fundo);
+    border: 2px solid var(--borda-forte);
+    color: var(--texto);
+    padding: .9rem 1rem .9rem 3.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.05rem;
+    line-height: 1.4;
+    position: relative;
+    transition: all .2s ease;
+  }
+  .alt::before{
+    content: attr(data-letra);
+    position: absolute;
+    left: .8rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 1.9rem; height: 1.9rem;
+    border: 2px solid var(--dourado);
+    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: var(--dourado-escuro);
+    background: var(--painel);
+    font-family: 'Cinzel', serif;
+    font-weight: 700;
+    font-size: .9rem;
+  }
+  .alt:hover:not(:disabled){
+    border-color: var(--violeta);
+    background: rgba(107,62,160,0.08);
+    transform: translateX(3px);
+  }
+  .alt.certa{
+    background: rgba(47,107,62,0.15);
+    border-color: var(--acerto);
+    color: var(--acerto);
+    font-weight: 600;
+  }
+  .alt.certa::before{ background: var(--acerto); border-color: var(--acerto); color: white; }
+  .alt.errada{
+    background: rgba(139,46,46,0.12);
+    border-color: var(--erro);
+    color: var(--erro);
+  }
+  .alt.errada::before{ background: var(--erro); border-color: var(--erro); color: white; }
+  .alt:disabled{ cursor: default; }
+
+  /* Bloco de explicação */
+  .explicacao{
+    margin-top: 1.2rem;
+    padding: 1.1rem 1.2rem;
+    background: rgba(232,179,28,0.08);
+    border: 1px dashed var(--dourado);
+    border-radius: 6px;
+  }
+  .explicacao h4{
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    color: var(--violeta);
+    font-size: .95rem;
+    letter-spacing: .2rem;
+    margin-bottom: .5rem;
+  }
+  .explicacao p{
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--texto);
+  }
+  .explicacao .fonte{
+    margin-top: .7rem;
+    color: var(--texto-suave);
+    font-size: .92rem;
+    font-style: italic;
+  }
+  .explicacao .fonte strong{ color: var(--violeta); font-style: normal; }
+  .status-resposta{
+    font-family: 'Cinzel', serif;
+    letter-spacing: .2rem;
+    font-size: 1rem;
+    margin-bottom: .3rem;
+  }
+  .status-resposta.ok{ color: var(--acerto); }
+  .status-resposta.fail{ color: var(--erro); }
+
+  /* Pontuação ao vivo */
+  .score-line{
+    font-family: 'Cinzel', serif;
+    letter-spacing: .15rem;
+    color: var(--dourado-escuro);
+    font-size: .95rem;
+    display:flex;
+    align-items:center;
+    gap:.4rem;
+    background: var(--painel);
+    padding: .4rem .8rem;
+    border-radius: 20px;
+    border: 1px solid var(--borda-forte);
+  }
+  .score-line::before{
+    content: "𓇳";
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    font-size: 1.1rem;
+    color: var(--dourado);
+  }
+
+  /* ====== BOTÕES PRINCIPAIS ====== */
+  .btn{
+    background: linear-gradient(180deg, var(--dourado-claro), var(--dourado));
+    border: none;
+    color: var(--violeta-escuro);
+    padding: .8rem 1.6rem;
+    font-family: 'Cinzel', serif;
+    font-weight: 600;
+    letter-spacing: .2rem;
+    font-size: .95rem;
+    cursor: pointer;
+    border-radius: 4px;
+    transition: all .2s ease;
+    box-shadow: 0 4px 14px var(--sombra);
+  }
+  .btn:hover{
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px var(--sombra-forte);
+    filter: brightness(1.05);
+  }
+  .btn-ghost{
+    background: transparent;
+    border: 2px solid var(--violeta);
+    color: var(--violeta);
+    box-shadow: none;
+  }
+  .btn-ghost:hover{
+    background: var(--violeta);
+    color: var(--dourado-claro);
+  }
+
+  .acoes{
+    display:flex;
+    gap:.8rem;
+    justify-content: flex-end;
+    margin-top: 1.4rem;
+    flex-wrap: wrap;
+  }
+
+  /* ====== TELA DE FIM DE NÍVEL ====== */
+  .resumo-final{
+    text-align: center;
+  }
+  .resumo-final .piramide{
+    font-size: 4rem;
+    color: var(--dourado);
+    line-height: 1;
+    margin-bottom: .5rem;
+  }
+  .resumo-final h2{
+    font-family: 'Cinzel', serif;
+    color: var(--violeta);
+    letter-spacing: .25rem;
+    margin-bottom: .6rem;
+    font-weight: 800;
+  }
+  .resumo-final .grande-score{
+    font-family: 'Cinzel', serif;
+    font-size: 2.6rem;
+    color: var(--dourado-escuro);
+    margin: .6rem 0;
+    font-weight: 700;
+  }
+  .resumo-final .detalhe{
+    color: var(--texto-suave);
+    margin-bottom: 1.2rem;
+    line-height: 1.6;
+  }
+  .resumo-final .mensagem{
+    font-style: italic;
+    font-size: 1.1rem;
+    color: var(--texto);
+    max-width: 640px;
+    margin: 0 auto 1.2rem;
+    line-height: 1.7;
+    padding: 1rem;
+    background: rgba(232,179,28,0.08);
+    border-left: 4px solid var(--dourado);
+    border-right: 4px solid var(--dourado);
+    border-radius: 4px;
+  }
+
+  /* ====== TELA DE TEMPO ESGOTADO ====== */
+  .game-over{
+    text-align: center;
+    padding: 1rem;
+  }
+  .game-over .ampulheta-grande{
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    font-size: 5rem;
+    color: var(--erro);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .game-over h2{
+    font-family: 'Cinzel', serif;
+    color: var(--erro);
+    letter-spacing: .25rem;
+    margin-bottom: 1rem;
+  }
+  .game-over .frase-mortal{
+    font-style: italic;
+    color: var(--texto);
+    font-size: 1.15rem;
+    line-height: 1.7;
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+  }
+
+  /* Estado de carregamento */
+  .loading{
+    text-align: center;
+    padding: 2rem;
+    color: var(--texto-suave);
+    font-style: italic;
+  }
+  .loading-spin{
+    display: inline-block;
+    font-size: 2rem;
+    animation: spin 2s linear infinite;
+  }
+  @keyframes spin{ to{ transform: rotate(360deg); } }
+
+  /* ====== MODAL DE CONFIGURAÇÕES ====== */
+  .modal-bg{
+    position: fixed;
+    inset: 0;
+    background: rgba(42,29,63,0.6);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 1rem;
+  }
+  .modal{
+    background: var(--painel);
+    border: 2px solid var(--dourado);
+    border-radius: 8px;
+    padding: 1.8rem;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .modal h3{
+    font-family: 'Cinzel', serif;
+    color: var(--violeta);
+    letter-spacing: .2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  .modal label{
+    display: block;
+    margin-bottom: 1rem;
+    color: var(--texto);
+  }
+  .modal label small{
+    display: block;
+    color: var(--texto-suave);
+    font-size: .85rem;
+    margin-top: .2rem;
+  }
+  .modal input[type="text"]{
+    width: 100%;
+    padding: .6rem;
+    border: 1px solid var(--borda-forte);
+    border-radius: 4px;
+    background: var(--fundo);
+    color: var(--texto);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    margin-top: .3rem;
+  }
+  .toggle-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: .6rem 0;
+    border-bottom: 1px dashed var(--borda);
+  }
+
+  .hidden{ display:none !important; }
+
+  footer{
+    text-align:center;
+    margin-top: 2rem;
+    padding-top: 1rem;
+    border-top: 2px solid var(--dourado);
+    color: var(--texto-suave);
+    font-size: .85rem;
+    font-style: italic;
+    letter-spacing: .1rem;
+  }
+  footer span{
+    font-family: 'Noto Sans Egyptian Hieroglyphs', serif;
+    color: var(--dourado);
+    margin: 0 .3rem;
+    font-size: 1.1rem;
+  }
+  footer .creditos{
+    margin-top: .5rem;
+    font-size: .75rem;
+    color: var(--texto-claro);
+  }
+
+  @media (max-width: 600px){
+    .wrap{ padding: 1rem .8rem 2rem; }
+    .painel{ padding: 1.2rem 1rem; }
+    .texto-pergunta{ font-size: 1.05rem; }
+    .alt{ font-size: 1rem; padding-left: 2.7rem; }
+    header h1{ letter-spacing: .15rem; }
+    .selo-loja{ width: 100px; height: 100px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Barra de topo: tema, som, ajustes -->
+  <div class="topbar">
+    <button class="iconbtn" id="btn-tema" title="Alternar tema (claro/escuro)">☀</button>
+    <button class="iconbtn" id="btn-som" title="Música e efeitos sonoros">🎵</button>
+    <button class="iconbtn" id="btn-config" title="Configurações">⚙</button>
+  </div>
+
+  <header>
+    <!-- Selo SVG inline (estilizado a partir do selo da Loja) -->
+    <img class="selo-loja" src="data:image/webp;base64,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" alt="Selo Loja Simbólica Ptah Nº 31 — R∴A∴P∴M∴M∴" />
+
+    <h1>KHEPER</h1>
+    <div class="subtitulo">O Caminho do Aprendiz</div>
+    <div class="loja-info">R∴ L∴ S∴ PTAH N° 31 · R∴ A∴ P∴ M∴ M∴ · G∴ L∴ S∴ B∴</div>
+    <div class="divisor"><span>𓋹</span></div>
+  </header>
+
+  <!-- TELA 1: INÍCIO -->
+  <section id="tela-inicio" class="painel">
+    <p class="intro-texto">
+      Bem-vindo ao <em>Kheper</em> — nome egípcio do escaravelho, símbolo do <em>vir-a-ser</em>,
+      da transformação interior que todo Aprendiz busca em sua jornada.
+    </p>
+    <p class="intro-texto">
+      Esta é uma <em>trilha iniciática</em> em <strong>10 níveis</strong>, cada um com 10 perguntas.
+      Você terá <strong>30 segundos</strong> para responder cada pergunta. Quanto mais rápido acertar,
+      maior o bônus. Ao final, receberá a explicação e a fonte para aprofundamento.
+    </p>
+    <p class="intro-texto" style="color: var(--texto-suave);">
+      <strong>Atenção, Aprendiz:</strong> se o tempo de uma pergunta esgotar, o nível recomeça do zero.
+      Os níveis se desbloqueiam apenas após a conclusão do anterior. Foco e respiração são parte da prova.
+    </p>
+
+    <div class="nome-jogador-wrap">
+      <input type="text" id="campo-nome" placeholder="Seu nome simbólico (ex.: Ir∴ Ramon)" maxlength="40" />
+      <button class="btn" id="btn-salvar-nome">Salvar</button>
+    </div>
+
+    <div class="divisor"><span>𓊽</span></div>
+
+    <div id="status-banco" class="loading hidden">
+      <span class="loading-spin">𓆣</span>
+      <div>Buscando perguntas atualizadas...</div>
+    </div>
+
+    <div class="niveis-grid" id="niveis-grid"></div>
+
+    <div class="acoes">
+      <button class="btn-ghost btn" id="btn-resetar" title="Limpa todo o progresso salvo">Recomeçar Jornada</button>
+    </div>
+  </section>
+
+  <!-- TELA 2: JOGO -->
+  <section id="tela-jogo" class="painel hidden">
+    <div class="jogo-header">
+      <div class="info-nivel">
+        <span id="info-nivel-num">Nível I</span>
+        <small id="info-nivel-tema">A Câmara de Reflexões</small>
+      </div>
+
+      <div class="timer-wrap" aria-label="cronômetro">
+        <svg class="timer-svg" viewBox="0 0 56 56">
+          <circle class="timer-bg" cx="28" cy="28" r="24" stroke-width="3"/>
+          <circle id="timer-fg" class="timer-fg" cx="28" cy="28" r="24" stroke-width="3"
+                  stroke-dasharray="150.8" stroke-dashoffset="0"/>
+        </svg>
+        <span class="timer-num" id="timer-num">30</span>
+      </div>
+
+      <div class="score-line" id="score-live">0 pts</div>
+    </div>
+
+    <div class="progresso" id="progresso-dots"></div>
+
+    <div class="intro-pergunta" id="intro-pergunta"></div>
+    <div class="texto-pergunta" id="texto-pergunta"></div>
+    <div class="alternativas" id="alternativas"></div>
+
+    <div class="explicacao hidden" id="bloco-explicacao">
+      <div class="status-resposta" id="status-resposta"></div>
+      <h4>EXPLICAÇÃO</h4>
+      <p id="texto-explicacao"></p>
+      <div class="fonte" id="fonte-explicacao"></div>
+    </div>
+
+    <div class="acoes">
+      <button class="btn-ghost btn" id="btn-sair">Sair do Nível</button>
+      <button class="btn hidden" id="btn-proxima">Próxima Pergunta</button>
+    </div>
+  </section>
+
+  <!-- TELA 3: TEMPO ESGOTADO -->
+  <section id="tela-game-over" class="painel hidden game-over">
+    <div class="ampulheta-grande">𓎛</div>
+    <h2>O TEMPO ESGOTOU-SE</h2>
+    <p class="frase-mortal" id="frase-mortal">
+      "A areia da ampulheta caiu por inteiro. O tempo, como o sopro, não retorna.
+      O Aprendiz que não responde a tempo deve recomeçar a viagem deste nível."
+    </p>
+    <div class="acoes" style="justify-content:center;">
+      <button class="btn-ghost btn" id="btn-go-mapa">Voltar ao Mapa</button>
+      <button class="btn" id="btn-go-recomecar">Recomeçar este Nível</button>
+    </div>
+  </section>
+
+  <!-- TELA 4: FIM DE NÍVEL -->
+  <section id="tela-fim" class="painel hidden resumo-final">
+    <div class="piramide">𓉴</div>
+    <h2 id="fim-titulo">Nível Concluído</h2>
+    <div class="grande-score" id="fim-score">0 pts</div>
+    <p class="detalhe" id="fim-detalhe">0 de 10 acertos</p>
+    <p class="mensagem" id="fim-mensagem">
+      "Conhece-te a ti mesmo e conhecerás o universo e os deuses."
+    </p>
+    <div class="acoes" style="justify-content:center;">
+      <button class="btn-ghost btn" id="btn-voltar-inicio">Mapa dos Níveis</button>
+      <button class="btn" id="btn-proximo-nivel">Próximo Nível</button>
+    </div>
+  </section>
+
+  <footer>
+    <span>𓂀</span> Kheper Quiz — Estudo Maçônico do Aprendiz <span>𓂀</span>
+    <div class="creditos">Loja Simbólica Ptah Nº 31 · R∴A∴P∴M∴M∴ · Salvamento automático no seu dispositivo</div>
+  </footer>
+</div>
+
+<!-- Modal de configurações -->
+<div class="modal-bg hidden" id="modal-config">
+  <div class="modal">
+    <h3>⚙ CONFIGURAÇÕES</h3>
+
+    <div class="toggle-row">
+      <span>Música ambiente</span>
+      <label class="switch"><input type="checkbox" id="cfg-musica" checked></label>
+    </div>
+
+    <div class="toggle-row">
+      <span>Efeitos sonoros</span>
+      <label class="switch"><input type="checkbox" id="cfg-efeitos" checked></label>
+    </div>
+
+    <div class="toggle-row">
+      <span>Embaralhar perguntas a cada sessão</span>
+      <label class="switch"><input type="checkbox" id="cfg-embaralhar" checked></label>
+    </div>
+
+    <label style="margin-top: 1rem;">
+      Banco remoto de perguntas (URL JSON):
+      <input type="text" id="cfg-url-banco" placeholder="https://gist.githubusercontent.com/.../raw/kheper-questions.json" />
+      <small>Deixe em branco para usar apenas o banco interno. O banco remoto é mesclado ao interno.</small>
+    </label>
+
+    <div class="acoes">
+      <button class="btn-ghost btn" id="btn-fechar-config">Cancelar</button>
+      <button class="btn" id="btn-salvar-config">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// Banco de perguntas é carregado em outro bloco abaixo
+window.LEVELS = [];
+</script>
+
+<script id="game-logic">
+/* ============================================================
+   KHEPER — LÓGICA DO JOGO
+   - Salvamento automático (localStorage)
+   - Embaralhamento de perguntas e opções por sessão
+   - Tempo esgotado = recomeçar nível (sem mostrar resposta)
+   - Progressão bloqueada
+   - Tema claro/escuro, sons via Web Audio
+   - Fetch opcional de banco remoto
+============================================================ */
+
+const TEMPO_POR_PERGUNTA = 30;
+const PONTOS_BASE = 100;
+const BONUS_MAX_VELOCIDADE = 50;
+const STORAGE_KEY = 'kheper-aprendiz-v2';
+const TEMA_KEY = 'kheper-tema';
+const SOM_KEY = 'kheper-som';
+
+// =========== ESTADO ===========
+const estado = {
+  nivelAtual: 0,
+  perguntaAtual: 0,
+  pontosNivel: 0,
+  acertosNivel: 0,
+  respostasNivel: [],
+  perguntasSessao: [],   // perguntas embaralhadas da sessão (10 por nível)
+  timer: null,
+  tempoRestante: TEMPO_POR_PERGUNTA,
+  config: {
+    musica: true,
+    efeitos: true,
+    embaralhar: true,
+    urlBanco: '',
+    nome: ''
+  },
+  progresso: {} // { nivelIdx: { recorde, acertos, completo } }
+};
+
+// =========== PERSISTÊNCIA ===========
+function salvarLocal(){
+  try{
+    const dados = {
+      progresso: estado.progresso,
+      config: estado.config
+    };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(dados));
+  }catch(e){
+    console.warn('Não foi possível salvar:', e);
+  }
+}
+function carregarLocal(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const dados = JSON.parse(raw);
+    if(dados.progresso) estado.progresso = dados.progresso;
+    if(dados.config) estado.config = Object.assign(estado.config, dados.config);
+  }catch(e){
+    console.warn('Não foi possível carregar:', e);
+  }
+}
+
+// =========== UTILITÁRIOS ===========
+const $ = sel => document.querySelector(sel);
+
+function romano(n){
+  const r = ['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+  return r[n-1] || String(n);
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i+1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Embaralha as opções de UMA pergunta, ajustando o índice da correta
+function embaralharOpcoes(p){
+  if(!estado.config.embaralhar) return p;
+  const idxs = shuffle([0,1,2,3]);
+  const novasOpcoes = idxs.map(i => p.opcoes[i]);
+  const novaCorreta = idxs.indexOf(p.correta);
+  return Object.assign({}, p, { opcoes: novasOpcoes, correta: novaCorreta });
+}
+
+// Está desbloqueado?
+function nivelDesbloqueado(idx){
+  if(idx === 0) return true;
+  const prev = estado.progresso[idx-1];
+  return !!(prev && prev.completo);
+}
+
+// =========== TELAS ===========
+const telas = {
+  inicio:    () => $('#tela-inicio'),
+  jogo:      () => $('#tela-jogo'),
+  fim:       () => $('#tela-fim'),
+  gameOver:  () => $('#tela-game-over')
+};
+
+function mostrarTela(nome){
+  Object.keys(telas).forEach(k => telas[k]().classList.add('hidden'));
+  telas[nome]().classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function renderNiveis(){
+  const grid = $('#niveis-grid');
+  grid.innerHTML = '';
+  window.LEVELS.forEach((lvl, idx) => {
+    const btn = document.createElement('button');
+    btn.className = 'btn-nivel';
+    const p = estado.progresso[idx];
+    const desbloq = nivelDesbloqueado(idx);
+    if(p && p.completo) btn.classList.add('completo');
+    if(!desbloq) btn.disabled = true;
+    btn.innerHTML = `
+      <span class="num">${romano(idx+1)}</span>
+      <span class="tema">${lvl.tema}</span>
+      ${p && p.recorde ? `<span class="recorde">★ recorde: ${p.recorde} pts</span>` : ''}
+      ${!desbloq ? '<span class="cadeado">🔒</span>' : ''}
+    `;
+    btn.addEventListener('click', () => {
+      Som.click();
+      iniciarNivel(idx);
+    });
+    grid.appendChild(btn);
+  });
+}
+
+// =========== FLUXO DE NÍVEL ===========
+function iniciarNivel(idx){
+  if(!nivelDesbloqueado(idx)){
+    Som.erro();
+    return;
+  }
+  estado.nivelAtual = idx;
+  estado.perguntaAtual = 0;
+  estado.pontosNivel = 0;
+  estado.acertosNivel = 0;
+  estado.respostasNivel = new Array(10).fill(null);
+
+  // Sortear/embaralhar 10 perguntas para esta sessão
+  const banco = window.LEVELS[idx].perguntas;
+  let selecionadas;
+  if(estado.config.embaralhar){
+    selecionadas = shuffle(banco).slice(0, 10).map(embaralharOpcoes);
+  } else {
+    selecionadas = banco.slice(0, 10);
+  }
+  // Se houver menos de 10 (banco remoto pequeno), repete embaralhado
+  while(selecionadas.length < 10){
+    selecionadas = selecionadas.concat(shuffle(banco).slice(0, 10 - selecionadas.length).map(embaralharOpcoes));
+  }
+  estado.perguntasSessao = selecionadas;
+
+  const lvl = window.LEVELS[idx];
+  $('#info-nivel-num').textContent = 'Nível ' + romano(idx+1);
+  $('#info-nivel-tema').textContent = lvl.tema;
+
+  Musica.iniciarSeAtiva();
+  mostrarTela('jogo');
+  renderProgressoDots();
+  carregarPergunta();
+}
+
+function renderProgressoDots(){
+  const cont = $('#progresso-dots');
+  cont.innerHTML = '';
+  for(let i=0;i<10;i++){
+    const d = document.createElement('span');
+    d.className = 'esc';
+    if(estado.respostasNivel[i] === true) d.classList.add('feita');
+    else if(estado.respostasNivel[i] === false) d.classList.add('errada');
+    if(i === estado.perguntaAtual) d.classList.add('atual');
+    d.textContent = (i+1);
+    cont.appendChild(d);
+  }
+}
+
+function carregarPergunta(){
+  const q = estado.perguntasSessao[estado.perguntaAtual];
+
+  $('#intro-pergunta').textContent = q.intro;
+  $('#texto-pergunta').textContent = q.pergunta;
+
+  const cont = $('#alternativas');
+  cont.innerHTML = '';
+  const letras = ['A','B','C','D'];
+  q.opcoes.forEach((txt, i) => {
+    const b = document.createElement('button');
+    b.className = 'alt';
+    b.setAttribute('data-letra', letras[i]);
+    b.textContent = txt;
+    b.addEventListener('click', () => {
+      Som.click();
+      responder(i);
+    });
+    cont.appendChild(b);
+  });
+
+  $('#bloco-explicacao').classList.add('hidden');
+  $('#btn-proxima').classList.add('hidden');
+  $('#score-live').textContent = estado.pontosNivel + ' pts';
+
+  iniciarTimer();
+  renderProgressoDots();
+}
+
+function iniciarTimer(){
+  estado.tempoRestante = TEMPO_POR_PERGUNTA;
+  atualizarTimer();
+  clearInterval(estado.timer);
+  estado.timer = setInterval(() => {
+    estado.tempoRestante--;
+    atualizarTimer();
+    if(estado.tempoRestante <= 5 && estado.tempoRestante > 0) Som.tick();
+    if(estado.tempoRestante <= 0){
+      clearInterval(estado.timer);
+      tempoEsgotado();
+    }
+  }, 1000);
+}
+
+function atualizarTimer(){
+  const t = estado.tempoRestante;
+  $('#timer-num').textContent = t;
+  const circ = 2 * Math.PI * 24;
+  const fg = $('#timer-fg');
+  const offset = circ * (1 - t / TEMPO_POR_PERGUNTA);
+  fg.setAttribute('stroke-dashoffset', offset);
+  fg.classList.remove('aviso','critico');
+  if(t <= 5) fg.classList.add('critico');
+  else if(t <= 10) fg.classList.add('aviso');
+}
+
+function responder(idxEscolha){
+  clearInterval(estado.timer);
+  const q = estado.perguntasSessao[estado.perguntaAtual];
+  const correta = q.correta;
+
+  const btns = document.querySelectorAll('#alternativas .alt');
+  btns.forEach((b,i) => {
+    b.disabled = true;
+    if(i === correta) b.classList.add('certa');
+    else if(i === idxEscolha) b.classList.add('errada');
+  });
+
+  let ganhou = 0;
+  const acertou = (idxEscolha === correta);
+  if(acertou){
+    Som.acerto();
+    const bonus = Math.round((estado.tempoRestante / TEMPO_POR_PERGUNTA) * BONUS_MAX_VELOCIDADE);
+    ganhou = PONTOS_BASE + bonus;
+    estado.pontosNivel += ganhou;
+    estado.acertosNivel++;
+    estado.respostasNivel[estado.perguntaAtual] = true;
+  } else {
+    Som.erro();
+    estado.respostasNivel[estado.perguntaAtual] = false;
+  }
+
+  const expl = $('#bloco-explicacao');
+  const status = $('#status-resposta');
+  if(acertou){
+    status.textContent = `✦ RESPOSTA CORRETA  +${ganhou} pts`;
+    status.className = 'status-resposta ok';
+  } else {
+    status.textContent = '✦ RESPOSTA INCORRETA — Reflita e siga.';
+    status.className = 'status-resposta fail';
+  }
+
+  $('#texto-explicacao').textContent = q.explicacao;
+  $('#fonte-explicacao').innerHTML = q.fonte ? `<strong>Fonte / aprofundamento:</strong> ${q.fonte}` : '';
+  expl.classList.remove('hidden');
+  $('#score-live').textContent = estado.pontosNivel + ' pts';
+  $('#btn-proxima').classList.remove('hidden');
+  renderProgressoDots();
+}
+
+function tempoEsgotado(){
+  Som.gameOver();
+  Musica.parar();
+  // NÃO mostra a resposta. Mensagem variada
+  const frases = [
+    '"A areia da ampulheta caiu por inteiro. O tempo, como o sopro, não retorna. O Aprendiz que não responde a tempo deve recomeçar a viagem deste nível."',
+    '"O cronos não espera nem o iniciado. Recolhe-te, respira, e retoma o caminho desde o primeiro degrau."',
+    '"O silêncio do tempo é severo: não revela respostas a quem não chegou a elas dentro do prazo. Recomeça."',
+    '"A foice do tempo passou. O nível inteiro deverá ser refeito — não como castigo, mas como ensinamento."'
+  ];
+  $('#frase-mortal').textContent = frases[Math.floor(Math.random() * frases.length)];
+  mostrarTela('gameOver');
+}
+
+function proximaPergunta(){
+  estado.perguntaAtual++;
+  if(estado.perguntaAtual >= 10){
+    concluirNivel();
+  } else {
+    carregarPergunta();
+  }
+}
+
+function concluirNivel(){
+  const idx = estado.nivelAtual;
+  const ant = estado.progresso[idx] || {};
+  const recordeAnt = ant.recorde || 0;
+  estado.progresso[idx] = {
+    recorde: Math.max(recordeAnt, estado.pontosNivel),
+    acertos: estado.acertosNivel,
+    completo: true
+  };
+  salvarLocal();
+  Som.vitoria();
+  Musica.parar();
+
+  const lvl = window.LEVELS[idx];
+  $('#fim-titulo').textContent = `Nível ${romano(idx+1)} concluído — ${lvl.tema}`;
+  $('#fim-score').textContent = estado.pontosNivel + ' pts';
+  let det = `${estado.acertosNivel} de 10 acertos — máximo possível: 1.500 pts`;
+  if(estado.pontosNivel > recordeAnt && recordeAnt > 0) det += ' · NOVO RECORDE!';
+  $('#fim-detalhe').textContent = det;
+  $('#fim-mensagem').textContent = mensagemFinal(estado.acertosNivel, idx);
+
+  const btnProx = $('#btn-proximo-nivel');
+  if(idx >= window.LEVELS.length - 1){
+    btnProx.textContent = 'Jornada Completa';
+    btnProx.onclick = () => { Som.click(); mostrarTela('inicio'); renderNiveis(); };
+  } else {
+    btnProx.textContent = 'Próximo Nível';
+    btnProx.onclick = () => { Som.click(); iniciarNivel(idx+1); };
+  }
+
+  mostrarTela('fim');
+  renderNiveis();
+}
+
+function mensagemFinal(acertos, nivelIdx){
+  const frases = [
+    '"Conhece-te a ti mesmo e conhecerás o universo e os deuses." — Inscrição do oráculo de Delfos',
+    '"Aquele que não busca a luz não tem o direito de dela se queixar." — tradição hermética',
+    '"A pedra que os construtores rejeitaram tornou-se a pedra angular." — Salmo 118',
+    '"O que está em cima é como o que está embaixo." — Tábua de Esmeralda, Hermes Trismegisto',
+    '"A verdadeira viagem de descobrimento consiste em ver com novos olhos." — Proust',
+    '"Não há religião superior à verdade." — Máxima da Sociedade Teosófica',
+    '"O Templo vive enquanto houver um só coração que o construa dentro de si." — tradição iniciática',
+    '"A luz não vem de fora — ela é revelada dentro." — tradição hermética egípcia'
+  ];
+  const f = frases[nivelIdx % frases.length];
+  if(acertos === 10) return '✦ Perfeito! O Aprendiz domina este degrau. ' + f;
+  if(acertos >= 7)   return 'Bom trabalho, Irmão. O cinzel já conhece a pedra. ' + f;
+  if(acertos >= 4)   return 'A pedra ainda é bruta — o que é normal. Retome o estudo e volte. ' + f;
+  return 'O caminho pede paciência. Cada erro é pedra a desbastar. ' + f;
+}
+
+// =========== SOM (Web Audio sintetizado) ===========
+const Som = (function(){
+  let ctx = null;
+  function ensure(){
+    if(!estado.config.efeitos) return null;
+    if(!ctx) try{ ctx = new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return null; }
+    if(ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function tone(freq, dur, type, gain){
+    const c = ensure(); if(!c) return;
+    const t = c.currentTime;
+    const o = c.createOscillator();
+    const g = c.createGain();
+    o.type = type || 'sine';
+    o.frequency.value = freq;
+    g.gain.setValueAtTime(0, t);
+    g.gain.linearRampToValueAtTime(gain || 0.15, t + 0.01);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    o.connect(g); g.connect(c.destination);
+    o.start(t); o.stop(t + dur + .05);
+  }
+  return {
+    click(){ tone(800, 0.05, 'square', 0.04); },
+    tick(){ tone(1200, 0.06, 'sine', 0.06); },
+    acerto(){
+      tone(523.25, 0.18, 'sine', 0.12); // C5
+      setTimeout(()=>tone(659.25, 0.18, 'sine', 0.12), 100); // E5
+      setTimeout(()=>tone(783.99, 0.30, 'sine', 0.12), 200); // G5
+    },
+    erro(){
+      tone(220, 0.20, 'sawtooth', 0.10);
+      setTimeout(()=>tone(165, 0.30, 'sawtooth', 0.10), 100);
+    },
+    gameOver(){
+      tone(196, 0.30, 'sawtooth', 0.12);
+      setTimeout(()=>tone(174.6, 0.40, 'sawtooth', 0.12), 200);
+      setTimeout(()=>tone(146.8, 0.80, 'sawtooth', 0.14), 500);
+    },
+    vitoria(){
+      const notas = [523.25, 659.25, 783.99, 1046.5];
+      notas.forEach((n,i)=>setTimeout(()=>tone(n, 0.25, 'triangle', 0.13), i*120));
+    }
+  };
+})();
+
+// =========== MÚSICA AMBIENTE (sinos pentatônicos meditativos) ===========
+// Sons suaves e espaçados em escala pentatônica — estilo tigela tibetana/meditação.
+// Sem ritmo, sem melodia fixa: notas que surgem e desaparecem com envelope longo.
+const Musica = (function(){
+  let ctx = null, master = null, filtro = null, droneOscs = [], timerId = null, rodando = false;
+  // Escala pentatônica maior em Dó (Do, Ré, Mi, Sol, Lá) em duas oitavas — intervalos consonantes e acolhedores
+  const escala = [
+    261.63, 293.66, 329.63, 392.00, 440.00,  // C4 D4 E4 G4 A4
+    523.25, 587.33, 659.25, 783.99, 880.00   // C5 D5 E5 G5 A5
+  ];
+
+  function tocarSino(){
+    if(!rodando || !ctx) return;
+    const freq = escala[Math.floor(Math.random() * escala.length)];
+    const agora = ctx.currentTime;
+    // Envelope longo (ataque 2.5s, sustain curto, release 5s) — nada abrupto
+    const ataque = 2.5 + Math.random() * 1.5;
+    const release = 5 + Math.random() * 3;
+    const pico = 0.08 + Math.random() * 0.04;
+
+    const o = ctx.createOscillator();
+    o.type = 'sine';
+    o.frequency.value = freq;
+
+    // Segundo oscilador uma oitava acima para dar brilho sutil de sino
+    const o2 = ctx.createOscillator();
+    o2.type = 'sine';
+    o2.frequency.value = freq * 2;
+
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, agora);
+    g.gain.exponentialRampToValueAtTime(pico, agora + ataque);
+    g.gain.exponentialRampToValueAtTime(0.0001, agora + ataque + release);
+
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.25;  // oitava mais discreta
+    o2.connect(g2); g2.connect(g);
+
+    o.connect(g); g.connect(filtro);
+    o.start(agora);
+    o2.start(agora);
+    o.stop(agora + ataque + release + 0.1);
+    o2.stop(agora + ataque + release + 0.1);
+
+    // Próximo sino daqui a 5-12 segundos (bem espaçado, deixando silêncios respirarem)
+    const proximo = 5000 + Math.random() * 7000;
+    timerId = setTimeout(tocarSino, proximo);
+  }
+
+  function start(){
+    if(rodando || !estado.config.musica) return;
+    try{ ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); }catch(e){ return; }
+    if(ctx.state === 'suspended') ctx.resume();
+
+    master = ctx.createGain();
+    master.gain.setValueAtTime(0.0001, ctx.currentTime);
+    master.gain.exponentialRampToValueAtTime(0.55, ctx.currentTime + 3); // fade-in lento
+    master.connect(ctx.destination);
+
+    // Filtro passa-baixa para arredondar o som (tira qualquer aspereza aguda)
+    filtro = ctx.createBiquadFilter();
+    filtro.type = 'lowpass';
+    filtro.frequency.value = 1400;
+    filtro.Q.value = 0.7;
+    filtro.connect(master);
+
+    // Drone grave quase imperceptível — dá "chão" à meditação (Dó grave + quinta)
+    const droneFreqs = [65.41, 98.00]; // C2 e G2 (intervalo de quinta justa)
+    droneOscs = droneFreqs.map((f, i) => {
+      const o = ctx.createOscillator();
+      o.type = 'sine';
+      o.frequency.value = f;
+      const g = ctx.createGain();
+      g.gain.value = 0.04 - i * 0.01; // bem sutil
+      // LFO muito lento para leve respiração
+      const lfo = ctx.createOscillator();
+      lfo.type = 'sine';
+      lfo.frequency.value = 0.05 + i * 0.02; // ~20s por ciclo
+      const lfoG = ctx.createGain();
+      lfoG.gain.value = 0.015;
+      lfo.connect(lfoG); lfoG.connect(g.gain);
+      o.connect(g); g.connect(filtro);
+      o.start(); lfo.start();
+      return [o, lfo];
+    }).flat();
+
+    rodando = true;
+    // Primeiro sino depois de 2s, depois se agenda sozinho
+    timerId = setTimeout(tocarSino, 2000);
+  }
+
+  function stop(){
+    if(!rodando) return;
+    rodando = false;
+    if(timerId){ clearTimeout(timerId); timerId = null; }
+    try{
+      master.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 1.5);
+      setTimeout(()=>{
+        droneOscs.forEach(o => { try{ o.stop(); }catch(e){} });
+        droneOscs = [];
+      }, 1700);
+    }catch(e){}
+  }
+
+  return {
+    iniciarSeAtiva(){ if(estado.config.musica) start(); },
+    parar: stop,
+    toggle(){
+      estado.config.musica = !estado.config.musica;
+      salvarLocal();
+      if(estado.config.musica) start(); else stop();
+    }
+  };
+})();
+
+// =========== TEMA ===========
+function aplicarTema(t){
+  document.documentElement.setAttribute('data-theme', t);
+  $('#btn-tema').textContent = (t === 'claro') ? '☀' : '☾';
+  localStorage.setItem(TEMA_KEY, t);
+}
+function alternarTema(){
+  const atual = document.documentElement.getAttribute('data-theme') || 'claro';
+  aplicarTema(atual === 'claro' ? 'escuro' : 'claro');
+  Som.click();
+}
+
+// =========== FETCH REMOTO ===========
+async function tentarBancoRemoto(){
+  const url = (estado.config.urlBanco || '').trim();
+  if(!url) return;
+  $('#status-banco').classList.remove('hidden');
+  try{
+    const resp = await fetch(url, { cache: 'no-store' });
+    if(!resp.ok) throw new Error('HTTP ' + resp.status);
+    const dados = await resp.json();
+    if(Array.isArray(dados) && dados.length === 10){
+      // Mescla: cada nível remoto adiciona perguntas ao nível interno correspondente
+      dados.forEach((lvlRemoto, idx) => {
+        if(window.LEVELS[idx] && Array.isArray(lvlRemoto.perguntas)){
+          window.LEVELS[idx].perguntas = window.LEVELS[idx].perguntas.concat(
+            lvlRemoto.perguntas.filter(p => p && p.intro && p.pergunta && p.opcoes && p.opcoes.length===4 && typeof p.correta==='number' && p.explicacao)
+          );
+        }
+      });
+      console.log('Banco remoto mesclado com sucesso.');
+    }
+  }catch(e){
+    console.warn('Banco remoto indisponível, usando apenas o interno:', e.message);
+  }finally{
+    $('#status-banco').classList.add('hidden');
+  }
+}
+
+// =========== INICIALIZAÇÃO ===========
+async function init(){
+  // Tema salvo
+  const temaSalvo = localStorage.getItem(TEMA_KEY) || 'claro';
+  aplicarTema(temaSalvo);
+
+  // Carrega progresso e config
+  carregarLocal();
+
+  // Preenche campos
+  $('#campo-nome').value = estado.config.nome || '';
+
+  // Tenta buscar banco remoto (não bloqueia)
+  await tentarBancoRemoto();
+
+  // Renderiza níveis
+  renderNiveis();
+
+  // Listeners
+  $('#btn-proxima').addEventListener('click', () => { Som.click(); proximaPergunta(); });
+  $('#btn-sair').addEventListener('click', () => {
+    if(confirm('Sair do nível? O progresso desta tentativa será perdido.')){
+      Som.click();
+      clearInterval(estado.timer);
+      Musica.parar();
+      mostrarTela('inicio');
+    }
+  });
+  $('#btn-voltar-inicio').addEventListener('click', () => { Som.click(); mostrarTela('inicio'); renderNiveis(); });
+  $('#btn-go-mapa').addEventListener('click', () => { Som.click(); mostrarTela('inicio'); renderNiveis(); });
+  $('#btn-go-recomecar').addEventListener('click', () => { Som.click(); iniciarNivel(estado.nivelAtual); });
+  $('#btn-resetar').addEventListener('click', () => {
+    if(confirm('Tem certeza? Isso apaga todo o progresso salvo neste dispositivo.')){
+      Som.click();
+      estado.progresso = {};
+      salvarLocal();
+      renderNiveis();
+    }
+  });
+  $('#btn-salvar-nome').addEventListener('click', () => {
+    estado.config.nome = $('#campo-nome').value.trim();
+    salvarLocal();
+    Som.acerto();
+  });
+
+  // Tema, som, config
+  $('#btn-tema').addEventListener('click', alternarTema);
+  $('#btn-som').addEventListener('click', () => {
+    estado.config.musica = !estado.config.musica;
+    estado.config.efeitos = !estado.config.efeitos || estado.config.musica; // reativa efeitos junto
+    salvarLocal();
+    if(estado.config.musica) Musica.iniciarSeAtiva(); else Musica.parar();
+    $('#btn-som').textContent = estado.config.musica ? '🎵' : '🔇';
+  });
+  $('#btn-som').textContent = estado.config.musica ? '🎵' : '🔇';
+
+  // Modal de configurações
+  $('#btn-config').addEventListener('click', () => {
+    $('#cfg-musica').checked = estado.config.musica;
+    $('#cfg-efeitos').checked = estado.config.efeitos;
+    $('#cfg-embaralhar').checked = estado.config.embaralhar;
+    $('#cfg-url-banco').value = estado.config.urlBanco || '';
+    $('#modal-config').classList.remove('hidden');
+  });
+  $('#btn-fechar-config').addEventListener('click', () => $('#modal-config').classList.add('hidden'));
+  $('#btn-salvar-config').addEventListener('click', async () => {
+    estado.config.musica = $('#cfg-musica').checked;
+    estado.config.efeitos = $('#cfg-efeitos').checked;
+    estado.config.embaralhar = $('#cfg-embaralhar').checked;
+    const novaUrl = $('#cfg-url-banco').value.trim();
+    const mudouUrl = novaUrl !== (estado.config.urlBanco || '');
+    estado.config.urlBanco = novaUrl;
+    salvarLocal();
+    $('#modal-config').classList.add('hidden');
+    Som.acerto();
+    if(mudouUrl) await tentarBancoRemoto();
+  });
+}
+
+// Service Worker simplíssimo (cache)
+if('serviceWorker' in navigator){
+  // Não registra SW pois precisaria de arquivo separado;
+  // o jogo inteiro já é offline-friendly por ser standalone.
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+
+<!-- BANCO DE PERGUNTAS — 10 NÍVEIS x 10 PERGUNTAS -->
+<script id="level-data">
+window.LEVELS = [
+
+/* ========== NÍVEL 1 — A CÂMARA DE REFLEXÕES ========== */
+{
+  tema: "A Câmara de Reflexões",
+  perguntas: [
+    {
+      intro: "Ao entrar na Câmara de Reflexões, o neófito se depara com uma palavra-símbolo gravada nas paredes — síntese do trabalho alquímico interior.",
+      pergunta: "O que significa o acrônimo V.I.T.R.I.O.L.?",
+      opcoes: [
+        "Visita Interiora Terrae Rectificando Invenies Occultum Lapidem (Visita o interior da terra, retificando encontrarás a pedra oculta)",
+        "Via Iluminata Templi Rectae Initiationis Ordinis Liberorum",
+        "Vida Interior Trabalhada Recebe Iluminação Obtendo o Lapidário",
+        "Verum Initiationis Templum Rectitudinis Inveniet Occultum Lapidem"
+      ],
+      correta: 0,
+      explicacao: "Frase latina alquímica. Ensina que o iniciado deve descer ao próprio interior (a 'terra' do inconsciente), retificar-se e ali encontrar a Pedra Filosofal — símbolo do Self realizado.",
+      fonte: "Basílio Valentino (séc. XV); Jules Boucher, 'A Simbólica Maçônica'; Ragon, 'Ortodoxia Maçônica'."
+    },
+    {
+      intro: "Entre os símbolos presentes ao neófito, uma ave se destaca — mensageira entre a noite e o dia.",
+      pergunta: "O que o galo tradicionalmente simboliza na Câmara de Reflexões?",
+      opcoes: [
+        "A vigilância e o despertar da consciência",
+        "A coragem diante da morte",
+        "A fertilidade e a renovação material",
+        "A sabedoria ancestral egípcia"
+      ],
+      correta: 0,
+      explicacao: "O galo anuncia o amanhecer e simboliza a vigilância espiritual e o chamado ao despertar. Em Memphis-Misraim, é também ligado a Hermes/Mercúrio, mensageiro entre os mundos.",
+      fonte: "Jules Boucher, 'La Symbolique Maçonnique'; Daniel Béresniak, 'Symboles des Francs-Maçons'."
+    },
+    {
+      intro: "Sobre a mesa simples da Câmara, o neófito encontra dois alimentos — humildes mas carregados de significado.",
+      pergunta: "Na Câmara de Reflexões, o pão e a água representam:",
+      opcoes: [
+        "O alimento material mínimo — sobriedade e desapego do supérfluo",
+        "O corpo e o sangue do Mestre Arquiteto",
+        "Oferenda aos deuses egípcios",
+        "Uma eucaristia maçônica"
+      ],
+      correta: 0,
+      explicacao: "Símbolo da sobriedade. Ensina que o iniciado deve buscar o essencial, despojando-se do que não é necessário ao caminho espiritual.",
+      fonte: "Oswald Wirth, 'O Livro do Aprendiz'."
+    },
+    {
+      intro: "Sobre a mesa, junto aos demais símbolos, repousa um objeto que confronta diretamente o neófito com sua própria condição mortal.",
+      pergunta: "A caveira presente na Câmara é principalmente símbolo de:",
+      opcoes: [
+        "Memento mori — lembrança da mortalidade e necessidade de aproveitar a vida espiritual",
+        "Vitória sobre a morte alcançada pelo iniciado",
+        "Guarda do segredo maçônico",
+        "Representação do Mestre Hiram morto"
+      ],
+      correta: 0,
+      explicacao: "A caveira é o clássico 'memento mori'. Confronta o profano com a finitude e o convida a perguntar-se: o que farei do tempo que me resta? É também o crânio sobre o qual o pensamento deve nascer renovado.",
+      fonte: "Jules Boucher; Christian Jacq, 'A Maçonaria — História e Iniciação'."
+    },
+    {
+      intro: "Três substâncias alquímicas são apresentadas ao neófito em meditação — a tríade filosofal de toda a Grande Obra.",
+      pergunta: "Na tradição alquímica presente na Câmara, o que representa o SAL?",
+      opcoes: [
+        "O corpo, a matéria cristalizada, a estabilidade",
+        "A alma, o fogo interior",
+        "O espírito volátil",
+        "A mente racional"
+      ],
+      correta: 0,
+      explicacao: "Na tríade Sal-Enxofre-Mercúrio: o Sal é o corpo (princípio fixo, matéria), o Enxofre é a alma (princípio ígneo) e o Mercúrio é o espírito (princípio volátil). Os três precisam ser harmonizados.",
+      fonte: "Paracelso; 'A Tábua de Esmeralda' atribuída a Hermes Trismegisto."
+    },
+    {
+      intro: "Antes de sair da Câmara, o neófito é convidado a um exercício de escrita que o coloca diante de si mesmo de forma definitiva.",
+      pergunta: "Por que o neófito escreve um Testamento Filosófico na Câmara?",
+      opcoes: [
+        "Para confrontar-se com sua morte simbólica e expor seus valores essenciais",
+        "Para deixar bens materiais à Loja",
+        "Para assinar um pacto de fidelidade política",
+        "Para registrar publicamente seus defeitos perante a Ordem"
+      ],
+      correta: 0,
+      explicacao: "É um exercício de morte simbólica: ao responder o que deixaria à humanidade, à família e a si mesmo, o neófito sintetiza quem é — preparando o nascimento iniciático.",
+      fonte: "Rituais de iniciação ao grau de Aprendiz, Memphis-Misraim e REAA."
+    },
+    {
+      intro: "Entre os objetos sobre a mesa, há um que mede silenciosamente algo que ninguém pode acumular nem recuperar.",
+      pergunta: "A ampulheta na Câmara de Reflexões simboliza:",
+      opcoes: [
+        "O tempo que escoa e a fugacidade da vida humana",
+        "A paciência infinita do Grande Arquiteto",
+        "A construção lenta do templo interior",
+        "As horas de trabalho em Loja"
+      ],
+      correta: 0,
+      explicacao: "A areia que cai inevitavelmente lembra que a vida é finita e que cada grão é precioso. Convida ao uso consciente do tempo — recurso não renovável da consciência.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; Boucher, 'La Symbolique Maçonnique'."
+    },
+    {
+      intro: "Junto à ampulheta encontra-se um instrumento agrário — antigo símbolo de uma divindade temporal.",
+      pergunta: "A foice ao lado da ampulheta simboliza:",
+      opcoes: [
+        "A morte que ceifa todas as coisas — atributo de Cronos/Saturno",
+        "A colheita dos frutos espirituais já maduros",
+        "O instrumento próprio do Mestre Maçom",
+        "A luta armada contra a ignorância"
+      ],
+      correta: 0,
+      explicacao: "A foice é atributo de Saturno/Cronos — o tempo que tudo ceifa. Junto à ampulheta, reforça a meditação sobre a finitude e a impermanência.",
+      fonte: "Boucher, 'La Symbolique Maçonnique'; iconografia hermética clássica."
+    },
+    {
+      intro: "A prática de isolar o candidato em câmara escura não é invenção recente — tem raízes muito anteriores à Maçonaria moderna.",
+      pergunta: "A Câmara de Reflexões se inspira principalmente em:",
+      opcoes: [
+        "Rituais de iniciação dos mistérios antigos (egípcios, eleusinos, pitagóricos)",
+        "Celas monásticas medievais cristãs",
+        "Tribunais da Inquisição",
+        "Cerimônias druídicas celtas"
+      ],
+      correta: 0,
+      explicacao: "O isolamento do candidato (κάθαρσις, catarse) precede a iniciação nos mistérios egípcios (descritos por Iamblico e Apuleio), eleusinos e pitagóricos. Memphis-Misraim, em particular, reivindica continuidade com essas tradições.",
+      fonte: "Iamblico, 'Sobre os Mistérios dos Egípcios'; Apuleio, 'O Asno de Ouro'."
+    },
+    {
+      intro: "Sobre uma das paredes, uma máxima clássica grega resume todo o trabalho que o neófito deve empreender.",
+      pergunta: "A inscrição NOSCE TE IPSUM ('Conhece-te a ti mesmo') é atribuída originalmente:",
+      opcoes: [
+        "Ao oráculo de Delfos, depois apropriada por Sócrates",
+        "Diretamente a Hermes Trismegisto",
+        "A Pitágoras, em sua escola de Crotona",
+        "Ao rei Salomão"
+      ],
+      correta: 0,
+      explicacao: "A inscrição 'γνῶθι σεαυτόν' (gnōthi seautón) figurava no pronaos do templo de Apolo em Delfos. Sócrates fez dela o eixo de sua filosofia. É a chave da via iniciática.",
+      fonte: "Pausânias, 'Descrição da Grécia'; Platão, diálogos socráticos."
+    }
+  ]
+},
+
+/* ========== NÍVEL 2 — AS 3 VIAGENS DO APRENDIZ ========== */
+{
+  tema: "As 3 Viagens do Aprendiz",
+  perguntas: [
+    {
+      intro: "Durante a iniciação, o candidato é conduzido em torno do Templo três vezes — movimento ritual que não é mero deslocamento.",
+      pergunta: "As três viagens do Aprendiz representam principalmente:",
+      opcoes: [
+        "A purificação progressiva do neófito pelos elementos",
+        "As três voltas do Sol ao redor da Terra",
+        "As três idades históricas da humanidade",
+        "As três visitas dos Reis Magos"
+      ],
+      correta: 0,
+      explicacao: "As viagens são uma travessia simbólica pelos elementos (ar, água, fogo) que purifica o profano em diferentes níveis — corpo, alma e espírito — preparando-o para receber a Luz.",
+      fonte: "Rituais Memphis-Misraim do grau de Aprendiz; Wirth, 'O Livro do Aprendiz'."
+    },
+    {
+      intro: "O sentido em que o candidato é conduzido segue uma orientação cósmica precisa, herdada das tradições solares.",
+      pergunta: "As viagens são realizadas no sentido:",
+      opcoes: [
+        "Horário (deosil) — acompanhando o movimento solar de oriente a ocidente pelo sul",
+        "Anti-horário — contra o curso aparente do sol",
+        "Alternado — uma viagem em cada sentido",
+        "Variável conforme a estação do ano"
+      ],
+      correta: 0,
+      explicacao: "Sentido horário (deosil), seguindo o movimento aparente do Sol. É a circumambulação solar comum a tradições egípcias, hindus e maçônicas — alinha o iniciado ao ritmo cósmico.",
+      fonte: "Boucher, 'La Symbolique Maçonnique'; Mircea Eliade, 'O Sagrado e o Profano'."
+    },
+    {
+      intro: "Logo na primeira viagem, o neófito é confrontado com a hostilidade do mundo exterior — antes de qualquer pacificação.",
+      pergunta: "Na primeira viagem, o Aprendiz tipicamente enfrenta:",
+      opcoes: [
+        "Ruídos, agitação e dificuldade — os obstáculos do mundo profano",
+        "Silêncio absoluto e imobilidade",
+        "Música celestial e cânticos de bênção",
+        "Cânticos litúrgicos em latim"
+      ],
+      correta: 0,
+      explicacao: "Os ruídos representam as paixões e obstáculos do mundo profano — o caos do qual o iniciado vem. A primeira viagem mostra que o caminho não é cômodo.",
+      fonte: "Rituais comuns de Memphis-Misraim e REAA, grau 1."
+    },
+    {
+      intro: "Os ruídos não são acidentes técnicos — têm um sentido pedagógico preciso na pedagogia do rito.",
+      pergunta: "O ruído durante a primeira viagem simboliza:",
+      opcoes: [
+        "As paixões humanas e as vozes do mundo material que perturbam o buscador",
+        "A voz dos antepassados convocando o iniciado",
+        "O caos primordial da criação cósmica",
+        "A fala dos demônios que devem ser exorcizados"
+      ],
+      correta: 0,
+      explicacao: "Os ruídos representam o tumulto interior que o homem profano traz consigo — paixões, distrações, opiniões. O iniciado aprende a atravessá-los.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; Béresniak, 'Symboles des Francs-Maçons'."
+    },
+    {
+      intro: "Após a tempestade, vem o elemento associado à fluidez, à reflexão e à pacificação.",
+      pergunta: "A segunda viagem, tipicamente associada à água, representa:",
+      opcoes: [
+        "A purificação emocional e a calma das paixões",
+        "O batismo cristão sacramental",
+        "A navegação literal do iniciado pelos mares",
+        "O dilúvio universal bíblico"
+      ],
+      correta: 0,
+      explicacao: "A água purifica as emoções, dissolve resistências, ensina maleabilidade. Os ruídos diminuem — o iniciado já começa a serenar.",
+      fonte: "Rituais Memphis-Misraim; simbolismo dos quatro elementos na tradição hermética."
+    },
+    {
+      intro: "O elemento da terceira viagem é o que transforma de modo definitivo, queimando o que sobra de impureza.",
+      pergunta: "A terceira viagem, ligada ao fogo, simboliza:",
+      opcoes: [
+        "A iluminação espiritual e a prova final — o fogo que transforma",
+        "O castigo divino contra os indignos",
+        "A forja do ferreiro material",
+        "O inferno teológico cristão"
+      ],
+      correta: 0,
+      explicacao: "O fogo é o elemento alquímico transformador por excelência: queima o que é supérfluo e revela o ouro. Marca o ápice da purificação antes da recepção da Luz.",
+      fonte: "Tradição alquímica hermética; rituais Memphis-Misraim."
+    },
+    {
+      intro: "O ritual iniciático das viagens tem raízes muito antigas, remontando a tradições anteriores à Maçonaria especulativa.",
+      pergunta: "Em Memphis-Misraim, as viagens remetem principalmente a:",
+      opcoes: [
+        "As provas dos mistérios egípcios, descritas por autores como Iamblico e Apuleio",
+        "Os rituais druídicos da Gália",
+        "Os ritos eleusinos exclusivamente",
+        "As provas dos cavaleiros medievais"
+      ],
+      correta: 0,
+      explicacao: "Memphis-Misraim reivindica filiação direta aos mistérios egípcios. Apuleio, em 'O Asno de Ouro', descreve uma iniciação isíaca com travessia simbólica dos elementos — paralelo claro às viagens.",
+      fonte: "Apuleio, 'Metamorfoses' (Asno de Ouro), livro XI; Iamblico, 'Mistérios dos Egípcios'."
+    },
+    {
+      intro: "Há uma progressão sonora notável ao longo das três viagens — não por acaso.",
+      pergunta: "À medida que as viagens progridem, os ruídos:",
+      opcoes: [
+        "Diminuem, até o silêncio do último passo — vitória sobre as paixões",
+        "Aumentam gradativamente, em crescendo dramático",
+        "Permanecem constantes durante todo o trajeto",
+        "Alternam entre silêncio absoluto e gritos agudos"
+      ],
+      correta: 0,
+      explicacao: "A diminuição gradual representa a pacificação interior. Quando o iniciado finalmente se cala por dentro, está apto a receber a Luz — pois só o vazio recebe.",
+      fonte: "Estrutura litúrgica dos rituais comparada por Pierre Mariel, 'Les Authentiques Fils de la Lumière'."
+    },
+    {
+      intro: "O conjunto das três viagens tem um efeito muito específico — não tanto sobre o corpo quanto sobre algo mais sutil.",
+      pergunta: "O conjunto das três viagens purifica principalmente:",
+      opcoes: [
+        "O profano das impressões do mundo exterior, preparando-o para receber a Luz",
+        "O corpo físico das impurezas materiais",
+        "As vestes do candidato",
+        "As ferramentas maçônicas a serem entregues"
+      ],
+      correta: 0,
+      explicacao: "É uma purificação simbólica e psíquica — limpa o iniciado das marcas do mundo profano. O corpo é apenas o veículo; o trabalho real é interior.",
+      fonte: "Wirth; Boucher; rituais comparados de iniciação ao 1º grau."
+    },
+    {
+      intro: "Mesmo enquanto se desloca, o candidato permanece privado de algo essencial — e isso tem profundo sentido simbólico.",
+      pergunta: "Durante as viagens, o Aprendiz mantém a venda nos olhos porque:",
+      opcoes: [
+        "Está em 'trevas' — ainda não recebeu a Luz, a percepção espiritual",
+        "Não deve ver a disposição do templo antes da hora",
+        "Para testar sua coragem em movimento",
+        "Para impedir que memorize fisicamente o caminho"
+      ],
+      correta: 0,
+      explicacao: "A venda significa que o profano ainda não 'enxerga' — vive na cegueira da ignorância iniciática. O retirar da venda no momento da Luz é o instante simbólico do nascimento espiritual.",
+      fonte: "Rituais clássicos do grau 1; Wirth, 'O Livro do Aprendiz'."
+    }
+  ]
+},
+
+/* ========== NÍVEL 3 — INSTRUMENTOS E A PEDRA BRUTA ========== */
+{
+  tema: "Instrumentos e a Pedra Bruta",
+  perguntas: [
+    {
+      intro: "Cada grau possui ferramentas que lhe são próprias. As do Aprendiz são as mais simples — e as mais radicais.",
+      pergunta: "Os instrumentos de trabalho fundamentais do Aprendiz são:",
+      opcoes: [
+        "O maço (malhete) e o cinzel",
+        "O esquadro e o compasso",
+        "O fio de prumo e o nível",
+        "A régua de 24 polegadas e a alavanca"
+      ],
+      correta: 0,
+      explicacao: "Maço e cinzel são as ferramentas da pedra bruta. Maço = força/vontade que aplica a ação; cinzel = inteligência/discernimento que dirige a ação. Juntos, lapidam o ser.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; rituais do grau 1."
+    },
+    {
+      intro: "Sem o impulso da força, nenhum trabalho começa — mas é uma força específica, não bruta.",
+      pergunta: "O maço (malhete) nas mãos do Aprendiz simboliza:",
+      opcoes: [
+        "A vontade e a força que aplicam a ação sobre a matéria",
+        "O castigo aplicado ao culpado",
+        "A autoridade exclusiva do Venerável",
+        "O som ritual do martelo do ferreiro"
+      ],
+      correta: 0,
+      explicacao: "O maço é a vontade firme — sem ela nenhuma transformação ocorre. Mas sozinha a força é cega: precisa ser dirigida pelo cinzel.",
+      fonte: "Boucher, 'La Symbolique Maçonnique'."
+    },
+    {
+      intro: "A força sem direção é destruição. Por isso o segundo instrumento é tão essencial quanto o primeiro.",
+      pergunta: "O cinzel representa:",
+      opcoes: [
+        "A inteligência e o discernimento que direcionam a força do maço",
+        "A voz da consciência moral",
+        "A palavra sagrada do grau",
+        "O fio do destino inexorável"
+      ],
+      correta: 0,
+      explicacao: "O cinzel é a precisão, o discernimento, a inteligência aplicada. É o que faz a força produzir forma e não apenas estrago.",
+      fonte: "Wirth; tradição alquímica do 'maza et chisel'."
+    },
+    {
+      intro: "No canto do Templo encontra-se a pedra em seu estado natural — matéria primordial sobre a qual o Aprendiz vai aprender.",
+      pergunta: "A Pedra Bruta simboliza:",
+      opcoes: [
+        "O ser humano em sua condição inicial, com paixões e imperfeições",
+        "O mundo material a ser conquistado militarmente",
+        "A rocha real de onde foram tiradas as pedras do Templo de Salomão",
+        "O coração endurecido do profano não iniciado"
+      ],
+      correta: 0,
+      explicacao: "A Pedra Bruta é o próprio Aprendiz — o ser ainda informe, repleto de arestas (vícios, paixões, ignorâncias). O trabalho do grau é desbastá-la, não destruí-la.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; rituais do grau 1."
+    },
+    {
+      intro: "Se a pedra bruta é o ponto de partida, é preciso conhecer o ponto de chegada — embora ele pertença a outro grau.",
+      pergunta: "A Pedra Cúbica, objetivo do trabalho que começa no Aprendizado:",
+      opcoes: [
+        "Representa o ser já lapidado, preparado para o edifício espiritual",
+        "Pertence apenas ao grau de Mestre, sem relação com o Aprendiz",
+        "É o altar onde se prestam os juramentos",
+        "É um objeto puramente decorativo"
+      ],
+      correta: 0,
+      explicacao: "A Pedra Cúbica (e em alguns ritos, a 'cúbica de ponta') é o ser trabalhado, regular, encaixável no edifício comum. É o que o Aprendiz se prepara a tornar-se no grau de Companheiro.",
+      fonte: "Wirth; Boucher."
+    },
+    {
+      intro: "Sobre o altar do Templo repousam três objetos sagrados — e a posição relativa entre eles muda em cada grau, transmitindo um ensinamento silencioso.",
+      pergunta: "Sobre o Livro da Lei, no grau de Aprendiz, como ficam dispostos esquadro e compasso?",
+      opcoes: [
+        "Compasso sob o esquadro — matéria ainda predomina sobre o espírito",
+        "Compasso sobre o esquadro — espírito predomina sobre matéria",
+        "Ambos cruzados em igualdade — equilíbrio perfeito",
+        "Apenas o esquadro está presente"
+      ],
+      correta: 0,
+      explicacao: "No grau 1, as duas pontas do compasso ficam sob o esquadro: o iniciado ainda é dominado pela matéria. No grau 2, uma ponta sai; no grau 3, ambas saem — o espírito comanda.",
+      fonte: "Manuais comparados de rituais simbólicos; Wirth."
+    },
+    {
+      intro: "A vestimenta também é instrumento — não no sentido material, mas como sinal do estado interior.",
+      pergunta: "O avental branco de Aprendiz simboliza:",
+      opcoes: [
+        "A pureza de intenções e o trabalho honesto",
+        "A autoridade sobre os profanos",
+        "O status econômico do iniciado",
+        "A proteção mágica contra maus espíritos"
+      ],
+      correta: 0,
+      explicacao: "O branco é cor da pureza e do início. O avental remete ao operativo: lembra que o Aprendiz veio para trabalhar — e que esse trabalho deve ser íntegro.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; tradição operativa medieval."
+    },
+    {
+      intro: "Outro instrumento, presente em vários ritos, mede algo que aparentemente não tem relação com pedra ou construção.",
+      pergunta: "A régua (regra) de 24 polegadas, presente em algumas lojas, simboliza:",
+      opcoes: [
+        "As 24 horas do dia, divididas entre trabalho, estudo e descanso",
+        "Os 24 graus do Rito de Memphis",
+        "Os 24 anciãos do Apocalipse",
+        "As 24 colunas hipotéticas do Templo"
+      ],
+      correta: 0,
+      explicacao: "A régua de 24 polegadas (de origem inglesa) ensina a divisão sábia do tempo: 8h para o trabalho, 8h para a oração/estudo e 8h para o repouso. Tempo é o material da Grande Obra.",
+      fonte: "Tradição da maçonaria inglesa; Mackey, 'Encyclopedia of Freemasonry'."
+    },
+    {
+      intro: "A linguagem maçônica e a linguagem alquímica frequentemente descrevem a mesma coisa com palavras diferentes.",
+      pergunta: "Na linguagem alquímica, a Pedra Bruta corresponde a:",
+      opcoes: [
+        "A prima matéria — ponto de partida da Grande Obra",
+        "O ouro filosofal final",
+        "O mercúrio dos sábios",
+        "O fogo secreto"
+      ],
+      correta: 0,
+      explicacao: "Prima matéria = matéria-prima, o caos inicial sobre o qual age o alquimista. Equivale exatamente à Pedra Bruta: o estado inicial a ser transformado.",
+      fonte: "Carl Jung, 'Psicologia e Alquimia'; tradição alquímica clássica."
+    },
+    {
+      intro: "Para além do simbolismo construtivo, há um sentido moral imediato — o que justifica o esforço diário do iniciado.",
+      pergunta: "Desbastar a pedra bruta significa, moralmente:",
+      opcoes: [
+        "Trabalhar para eliminar vícios, preconceitos e paixões desordenadas",
+        "Aprender a arte da construção civil literal",
+        "Obedecer cegamente aos superiores hierárquicos",
+        "Memorizar os textos rituais"
+      ],
+      correta: 0,
+      explicacao: "Cada golpe de cinzel sobre a pedra bruta corresponde a um trabalho real sobre si: identificar um vício, um preconceito, uma reatividade — e poli-los pacientemente.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; pranchas de instrução em Memphis-Misraim."
+    }
+  ]
+},
+
+/* ========== NÍVEL 4 — TEMPLO E LOJA ========== */
+{
+  tema: "Templo e Loja",
+  perguntas: [
+    {
+      intro: "Toda construção sagrada possui uma orientação cósmica — o Templo maçônico não é exceção.",
+      pergunta: "O Templo maçônico é tradicionalmente orientado com:",
+      opcoes: [
+        "O Oriente a leste e o Ocidente a oeste",
+        "O Oriente ao norte",
+        "O Oriente ao sul",
+        "Sem orientação fixa — depende do salão"
+      ],
+      correta: 0,
+      explicacao: "Embora arquitetonicamente nem sempre se possa orientar para o leste real, simbolicamente o 'Oriente' do Templo é sempre o Leste — local de onde nasce a Luz. É uma convenção sagrada.",
+      fonte: "Wirth; Mackey, 'Encyclopedia of Freemasonry'."
+    },
+    {
+      intro: "O lado oriental do Templo concentra a maior carga simbólica do espaço.",
+      pergunta: "O Oriente simboliza:",
+      opcoes: [
+        "A origem da Luz, onde o Sol nasce — sede do Venerável",
+        "O ocaso do conhecimento humano",
+        "O fim da viagem iniciática",
+        "O mundo profano excluído"
+      ],
+      correta: 0,
+      explicacao: "Oriente = origem da Luz física e simbólica. O Venerável Mestre se senta no Oriente, representando a Sabedoria que dirige a Loja. Para o iniciado, é a meta da viagem.",
+      fonte: "Boucher; rituais Memphis-Misraim."
+    },
+    {
+      intro: "Se há um polo de origem, há também um polo de chegada — e ele tem função litúrgica precisa.",
+      pergunta: "O Ocidente simboliza:",
+      opcoes: [
+        "O fim da viagem diurna, a reflexão — local dos Vigilantes em vários ritos",
+        "O início da Luz que ainda virá",
+        "A morte definitiva da alma",
+        "Apenas a porta dos profanos"
+      ],
+      correta: 0,
+      explicacao: "Ocidente = onde o Sol se põe, fim do dia, repouso e reflexão. Em vários ritos é a posição do(s) Vigilante(s). É também a porta de entrada — significativamente, do mundo profano para o mundo iniciático.",
+      fonte: "Wirth; Mackey."
+    },
+    {
+      intro: "Ladeando a entrada do Templo erguem-se duas colunas — réplica simbólica das que existiam no pórtico do Templo de Salomão.",
+      pergunta: "As duas colunas do pórtico se chamam:",
+      opcoes: [
+        "J∴ (Jakin) e B∴ (Boaz)",
+        "Ísis e Osíris",
+        "Hermes e Toth",
+        "Hércules e Atlas"
+      ],
+      correta: 0,
+      explicacao: "Jakin (יָכִין) e Boaz (בֹּעַז) são citadas em 1 Reis 7:21 e 2 Crônicas 3:17, ladeando o pórtico do Templo de Salomão. Na Maçonaria, simbolizam os polos complementares de toda manifestação.",
+      fonte: "Bíblia, 1 Reis 7:21; 2 Crônicas 3:17; Wirth."
+    },
+    {
+      intro: "Cada coluna corresponde a um grau específico — e o Aprendiz tem seu lugar próprio.",
+      pergunta: "O Aprendiz trabalha na coluna:",
+      opcoes: [
+        "B∴ (Boaz) — associada à força",
+        "J∴ (Jakin) — associada ao estabelecimento",
+        "Em qualquer coluna, indistintamente",
+        "Em nenhuma — só os Mestres ocupam colunas"
+      ],
+      correta: 0,
+      explicacao: "Em quase todos os ritos (incluindo Memphis-Misraim), os Aprendizes se sentam à coluna do Norte, identificada com Boaz ('Nele está a força'). Os Companheiros, em Jakin.",
+      fonte: "Rituais Memphis-Misraim grau 1; Wirth."
+    },
+    {
+      intro: "O chão do Templo apresenta um padrão visual marcante — duas cores em contraste, dispostas geometricamente.",
+      pergunta: "O piso de mosaico (preto e branco) do Templo simboliza:",
+      opcoes: [
+        "A dualidade universal — luz/trevas, bem/mal, espírito/matéria",
+        "As 12 tribos de Israel agrupadas",
+        "Os dias e as noites do calendário",
+        "As rochas extraídas para o Templo de Hiram"
+      ],
+      correta: 0,
+      explicacao: "O mosaico ensina que a vida se dá entre opostos — e o iniciado caminha sobre ambos sem se prender a nenhum. É a aceitação do real em sua dualidade.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; iconografia hermética."
+    },
+    {
+      intro: "Levantando os olhos, o iniciado encontra outra dimensão simbólica — agora vertical e cósmica.",
+      pergunta: "O teto do Templo é representado como:",
+      opcoes: [
+        "A abóbada celeste estrelada",
+        "Uma pirâmide invertida",
+        "Um mosaico dourado fixo",
+        "Uma superfície plana neutra"
+      ],
+      correta: 0,
+      explicacao: "O teto é a 'abóbada celeste' coberta de estrelas — lembra que o Templo está aberto ao cosmos. O iniciado trabalha sob o céu, não sob limites humanos.",
+      fonte: "Wirth; Boucher; rituais clássicos."
+    },
+    {
+      intro: "As medidas do Templo escapam à medição comum — e isso é um ensinamento, não um detalhe.",
+      pergunta: "O Templo é tradicionalmente descrito como tendo:",
+      opcoes: [
+        "Dimensões 'infinitas' — do Oriente ao Ocidente, do Zênite ao Nadir",
+        "Exatamente 10 metros por 20 metros",
+        "As medidas literais do Templo de Salomão",
+        "O tamanho da Loja de São João original"
+      ],
+      correta: 0,
+      explicacao: "A famosa fórmula 'do Oriente ao Ocidente, do Zênite ao Nadir, da superfície ao centro da Terra' afirma a universalidade do Templo: ele coincide com o cosmos.",
+      fonte: "Rituais clássicos do grau 1; Wirth."
+    },
+    {
+      intro: "A própria palavra que designa o local de reunião carrega memória dos antigos construtores.",
+      pergunta: "A palavra 'Loja' provém de:",
+      opcoes: [
+        "'Lodge' — cabana onde os pedreiros operativos se abrigavam e trabalhavam",
+        "Da palavra hebraica para 'casa'",
+        "Do egípcio 'lochet' (templo)",
+        "Do latim 'logia' (fala)"
+      ],
+      correta: 0,
+      explicacao: "'Lodge' designava a cabana junto ao canteiro de obra onde os pedreiros guardavam ferramentas, comiam, se reuniam e instruíam aprendizes. A maçonaria especulativa preserva o termo.",
+      fonte: "Mackey; Knoop & Jones, 'The Genesis of Freemasonry'."
+    },
+    {
+      intro: "Ao centro do Templo, sobre o altar (ara), reúnem-se os três objetos mais sagrados da Loja.",
+      pergunta: "O altar central do Templo contém tradicionalmente:",
+      opcoes: [
+        "As Três Grandes Luzes: Livro da Lei Sagrada, Esquadro e Compasso",
+        "Apenas a Bíblia",
+        "Um busto de Hermes Trismegisto",
+        "Uma ampulheta e uma foice (como na Câmara)"
+      ],
+      correta: 0,
+      explicacao: "As Três Grandes Luzes são o coração do Templo: Livro da Lei (revelação), Esquadro (retidão moral) e Compasso (medida do espírito). Sua disposição relativa muda conforme o grau.",
+      fonte: "Rituais Memphis-Misraim; Wirth."
+    }
+  ]
+},
+
+/* ========== NÍVEL 5 — TEMPLO DE SALOMÃO ========== */
+{
+  tema: "Templo de Salomão",
+  perguntas: [
+    {
+      intro: "A figura central do mito maçônico não é Salomão, mas alguém que ele convidou para a obra.",
+      pergunta: "Segundo a tradição, quem foi o arquiteto do Templo de Salomão?",
+      opcoes: [
+        "Hiram Abiff, de Tiro",
+        "Moisés",
+        "O próprio rei Davi",
+        "Betzalel, o construtor do Tabernáculo"
+      ],
+      correta: 0,
+      explicacao: "Hiram Abiff (1 Reis 7:13-14) foi o mestre artífice enviado por Hiram, rei de Tiro. Sua morte ritual — não bíblica — é o eixo do mito do grau de Mestre.",
+      fonte: "Bíblia, 1 Reis 7:13-14; lenda hirámica nos rituais."
+    },
+    {
+      intro: "O Templo foi erguido em uma colina de profundo significado bíblico — mesmo lugar de outros eventos sagrados.",
+      pergunta: "O Templo de Salomão foi construído em:",
+      opcoes: [
+        "Monte Moriá, em Jerusalém",
+        "Monte Sinai",
+        "Monte Sião exclusivamente",
+        "Belém"
+      ],
+      correta: 0,
+      explicacao: "2 Crônicas 3:1 indica o Monte Moriá — o mesmo onde a tradição localiza o sacrifício de Isaac (Gn 22). Hoje corresponde à Esplanada das Mesquitas.",
+      fonte: "Bíblia, 2 Crônicas 3:1; Gênesis 22."
+    },
+    {
+      intro: "Embora pareça uma obra colossal, o tempo de execução é precisamente registrado nas escrituras.",
+      pergunta: "A Bíblia (1 Reis 6) afirma que a construção durou:",
+      opcoes: [
+        "7 anos",
+        "40 anos",
+        "12 anos",
+        "70 anos"
+      ],
+      correta: 0,
+      explicacao: "1 Reis 6:38 registra: 'E no undécimo ano, no mês de Bul, que é o mês oitavo, se acabou a casa, com todas as suas dependências... e em sete anos a edificou.'",
+      fonte: "Bíblia, 1 Reis 6:37-38."
+    },
+    {
+      intro: "As famosas colunas Jakin e Boaz tinham uma localização precisa na arquitetura do Templo.",
+      pergunta: "As colunas Jakin e Boaz eram posicionadas:",
+      opcoes: [
+        "No pórtico (vestíbulo, ulam) do Templo",
+        "Dentro do Santo dos Santos",
+        "Nos pátios exteriores afastados",
+        "Não existiam no Templo de Salomão"
+      ],
+      correta: 0,
+      explicacao: "Eram colunas do pórtico (ulam), à direita e à esquerda da entrada (1 Reis 7:21). Não sustentavam a estrutura — eram simbólicas, da força e do estabelecimento.",
+      fonte: "Bíblia, 1 Reis 7:15-22; 2 Crônicas 3:17."
+    },
+    {
+      intro: "Os nomes das colunas têm raiz hebraica precisa, e cada um expressa um princípio cósmico.",
+      pergunta: "Em hebraico, BOAZ (בֹּעַז) significa:",
+      opcoes: [
+        "'Nele está a força'",
+        "'Ele estabelecerá'",
+        "'Casa de Deus'",
+        "'Luz eterna'"
+      ],
+      correta: 0,
+      explicacao: "Boaz = 'בּ + עֹז' (Bo + Oz) = 'nele está a força'. É o princípio ativo, dinâmico, da força sustentadora.",
+      fonte: "Léxico bíblico (Strong H1162); 2 Crônicas 3:17."
+    },
+    {
+      intro: "A coluna complementar tem um significado igualmente preciso e complementar.",
+      pergunta: "Em hebraico, JAKIN (יָכִין) significa:",
+      opcoes: [
+        "'Ele estabelecerá' / 'firmeza'",
+        "'Nele está a força'",
+        "'Filho do vento'",
+        "'Pedra angular'"
+      ],
+      correta: 0,
+      explicacao: "Jakin = 'יָכִין' = 'ele estabelecerá', do verbo כּוּן (kun, estabelecer/fixar). É o princípio passivo-receptivo, o estabelecimento, a estrutura.",
+      fonte: "Léxico bíblico (Strong H3199); 1 Reis 7:21."
+    },
+    {
+      intro: "Outro elemento de bronze maciço impressionava os visitantes do Templo — uma enorme bacia litúrgica.",
+      pergunta: "O 'Mar de Bronze' era:",
+      opcoes: [
+        "Uma grande bacia de purificação sustentada por 12 bois de bronze",
+        "Um espelho gigante para refletir o sol",
+        "A porta do Santo dos Santos",
+        "O piso de bronze do pátio interno"
+      ],
+      correta: 0,
+      explicacao: "1 Reis 7:23-26: bacia circular de bronze fundido, sobre 12 bois agrupados em 4 grupos de 3 (apontando aos 4 pontos cardeais). Servia para abluções dos sacerdotes.",
+      fonte: "Bíblia, 1 Reis 7:23-26."
+    },
+    {
+      intro: "Os antigos templos seguiam uma divisão tripartite — espelho da estrutura do próprio ser humano.",
+      pergunta: "O Templo se dividia em três partes:",
+      opcoes: [
+        "Ulam (pórtico), Hekhal (Santo) e Debir (Santo dos Santos)",
+        "Pátio, nave e ábside (estilo basílica romana)",
+        "Oriente, Meio e Ocidente apenas",
+        "Entrada única sem divisões internas"
+      ],
+      correta: 0,
+      explicacao: "Ulam = vestíbulo; Hekhal = sala maior, com altar do incenso, candelabro e mesa dos pães; Debir = câmara mais interna, cubo onde estava a Arca da Aliança. Reflete corpo-alma-espírito.",
+      fonte: "Bíblia, 1 Reis 6; tradição rabínica."
+    },
+    {
+      intro: "O Templo histórico teve um fim trágico — destruído por uma das maiores potências do mundo antigo.",
+      pergunta: "O Primeiro Templo foi destruído por:",
+      opcoes: [
+        "Nabucodonosor II, rei da Babilônia (586 a.C.)",
+        "Tito, imperador romano",
+        "Senaqueribe, rei assírio",
+        "Ciro, rei persa"
+      ],
+      correta: 0,
+      explicacao: "Em 586 a.C., Nabucodonosor II destruiu o Primeiro Templo e levou os judeus ao Cativeiro Babilônico. O Segundo Templo (reconstruído após Ciro permitir o retorno) foi destruído por Tito em 70 d.C.",
+      fonte: "2 Reis 25; Jeremias 52; Flávio Josefo, 'Antiguidades Judaicas'."
+    },
+    {
+      intro: "Para a Maçonaria, o Templo histórico é apenas o ponto de partida — o sentido profundo é outro.",
+      pergunta: "Na simbólica maçônica, o Templo de Salomão representa:",
+      opcoes: [
+        "A obra de aperfeiçoamento do ser humano e da humanidade",
+        "Um projeto de reconstrução arquitetônica real",
+        "Uma reivindicação política sobre Jerusalém",
+        "Apenas uma referência histórica sem simbolismo"
+      ],
+      correta: 0,
+      explicacao: "O Templo a (re)construir não é de pedra — é o ser humano (templo individual) e a humanidade (templo coletivo). Cada Aprendiz é uma pedra dessa obra invisível.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; tradição esotérica do Rito de Memphis-Misraim."
+    }
+  ]
+},
+
+/* ========== NÍVEL 6 — O QUADRO DO APRENDIZ ========== */
+{
+  tema: "O Quadro do Aprendiz",
+  perguntas: [
+    {
+      intro: "Antes de a Maçonaria especulativa dispor de templos permanentes, os símbolos eram desenhados no chão com giz e apagados ao fim — ancestral de um objeto essencial na Loja.",
+      pergunta: "O Quadro do Aprendiz (Tableau / Tracing Board) é:",
+      opcoes: [
+        "Um painel com os principais símbolos do grau, usado para instrução",
+        "Uma lista de presença dos Irmãos",
+        "Um certificado individual de iniciação",
+        "O livro de atas oficial da Loja"
+      ],
+      correta: 0,
+      explicacao: "O Quadro reúne os símbolos essenciais do grau em composição pedagógica. Originalmente traçado no chão com giz e apagado ao fim da sessão (para preservar o segredo), tornou-se tela ou placa permanente.",
+      fonte: "Jules Boucher, 'La Symbolique Maçonnique'; W. Kirk MacNulty, 'Freemasonry: Symbols, Secrets, Significance'."
+    },
+    {
+      intro: "Três aberturas desiguais figuram no Quadro — e sua distribuição espacial carrega um ensinamento solar.",
+      pergunta: "As três janelas do Quadro (leste, sul e oeste; ausente ao norte) simbolizam:",
+      opcoes: [
+        "O Sol nos três momentos: nascente (E), zênite (S) e poente (W) — ausente ao norte, pois ali ele não brilha",
+        "Três vistas diferentes do mesmo templo",
+        "Três visões distintas do Grande Arquiteto",
+        "Três épocas da humanidade"
+      ],
+      correta: 0,
+      explicacao: "O Norte é 'local das trevas' — lado sem sol — e por isso onde se sentam os Aprendizes, ainda em processo de buscar a luz. As três janelas reforçam a simbólica solar do templo.",
+      fonte: "Wirth, 'O Livro do Aprendiz'; rituais do grau 1."
+    },
+    {
+      intro: "Duas pedras figuram juntas no Quadro — representando início e ponto de chegada do trabalho.",
+      pergunta: "No Quadro do Aprendiz aparecem:",
+      opcoes: [
+        "A Pedra Bruta e a Pedra Cúbica (ou cúbica de ponta)",
+        "Apenas a Pedra Bruta",
+        "Apenas a Pedra Cúbica",
+        "Nenhuma pedra — só instrumentos"
+      ],
+      correta: 0,
+      explicacao: "A presença das duas pedras no Quadro do grau 1 ensina que o Aprendiz deve ter diante dos olhos o estado atual (bruta) e o objetivo (cúbica), mesmo que esta pertença principalmente ao grau seguinte.",
+      fonte: "Wirth; iconografia clássica dos tableaux do grau 1."
+    },
+    {
+      intro: "Um móvel sobre o qual o Mestre desenha os planos também aparece representado no Quadro.",
+      pergunta: "A Prancha de Traçar (planche à tracer) representada no Quadro serve para:",
+      opcoes: [
+        "O Mestre desenhar os planos — símbolo da inteligência planejadora",
+        "Servir de mesa para refeições fraternas",
+        "Guardar os livros rituais",
+        "Apoiar a Bíblia durante os juramentos"
+      ],
+      correta: 0,
+      explicacao: "Sobre a prancha de traçar o Mestre desenha os planos da obra. Simbolicamente, é o plano ideal do templo a construir — a visão arquitetônica que precede a execução.",
+      fonte: "Boucher; tradição operativa medieval."
+    },
+    {
+      intro: "Uma escada ou sequência de degraus aparece no Quadro, antecipando a estrutura inteira da caminhada maçônica.",
+      pergunta: "Os três degraus representados no Quadro simbolizam:",
+      opcoes: [
+        "Os três graus simbólicos: Aprendiz, Companheiro e Mestre",
+        "As três religiões monoteístas",
+        "Os três Reis Magos",
+        "As três viagens do Aprendiz"
+      ],
+      correta: 0,
+      explicacao: "Os três degraus representam a progressão simbólica: cada grau é um patamar de consciência. Em alguns ritos, relacionam-se também às três virtudes teologais (Fé, Esperança, Caridade) ou às três colunas.",
+      fonte: "Rituais comparados; MacNulty."
+    },
+    {
+      intro: "Dois instrumentos com orientações opostas — vertical e horizontal — ensinam um princípio ético fundamental.",
+      pergunta: "O fio de prumo (vertical) e o nível (horizontal), presentes no Quadro, representam:",
+      opcoes: [
+        "Retidão (vertical) e igualdade (horizontal)",
+        "Apenas ferramentas de construção civil",
+        "Dia e noite alternando-se",
+        "Justiça distributiva e força coercitiva"
+      ],
+      correta: 0,
+      explicacao: "O prumo mede a retidão — que cada ser se alinhe ao seu centro. O nível mede a igualdade — a fraternidade real entre os homens. Juntos formam o eixo ético da Loja.",
+      fonte: "Wirth; Boucher."
+    },
+    {
+      intro: "No alto do Quadro, em vários ritos, aparece uma figura geométrica luminosa contendo um olho ou um nome divino.",
+      pergunta: "O Delta Luminoso (triângulo com olho) representa, no contexto maçônico:",
+      opcoes: [
+        "A Providência / Grande Arquiteto — olho que vê todas as coisas",
+        "O segredo maçônico que vigia os Irmãos",
+        "O iniciado já chegado ao ápice",
+        "Apenas a Santíssima Trindade cristã"
+      ],
+      correta: 0,
+      explicacao: "O Delta Luminoso é símbolo universal da Divindade consciente. Em Memphis-Misraim, soma-se aos significados herméticos — triângulo = fogo, retorno à unidade após a tríade alquímica.",
+      fonte: "Boucher; Ragon, 'Ortodoxia Maçônica'."
+    },
+    {
+      intro: "No céu do Quadro figuram duas luminárias — opostas e complementares.",
+      pergunta: "O Sol e a Lua no Quadro simbolizam:",
+      opcoes: [
+        "As duas grandes luminárias — masculino/feminino, ativo/passivo, consciente/inconsciente",
+        "O dia e a noite literais de trabalho na Loja",
+        "Cristo e a Virgem Maria",
+        "Os hemisférios geográficos da Terra"
+      ],
+      correta: 0,
+      explicacao: "Sol e Lua são os dois princípios complementares em todas as tradições herméticas — enxofre/mercúrio, rei/rainha, solve/coagula. Sua presença lembra o caminho do equilíbrio dos opostos.",
+      fonte: "Tábua de Esmeralda; tradição alquímica; Wirth."
+    },
+    {
+      intro: "Em torno do Quadro (ou do próprio Templo) aparece uma corda ornada com nós — símbolo da união universal.",
+      pergunta: "A corda com nós (houppe dentelée / lacetes de amor) representa:",
+      opcoes: [
+        "A união da cadeia fraterna universal",
+        "A proteção mágica contra profanos",
+        "A medida do Templo em côvados",
+        "Os juramentos do grau amarrados"
+      ],
+      correta: 0,
+      explicacao: "Os nós (lacetes de amor) simbolizam os Irmãos ligados uns aos outros na cadeia fraterna que se estende além do tempo e do espaço — dos iniciados de outrora aos de amanhã.",
+      fonte: "Wirth; Boucher."
+    },
+    {
+      intro: "O Quadro não é decorativo — tem função didática precisa dentro do rito.",
+      pergunta: "No Rito de Memphis-Misraim e outros ritos, o Quadro é usado principalmente para:",
+      opcoes: [
+        "Instruir o neófito sobre o simbolismo do grau",
+        "Servir apenas de enfeite cerimonial",
+        "Registrar notas operacionais da reunião",
+        "Indicar a posição hierárquica dos oficiais"
+      ],
+      correta: 0,
+      explicacao: "O Quadro é 'aberto' (mostrado) nas tenidas do grau correspondente. O Venerável ou um Irmão experiente apresenta-o ao neófito, lendo seus símbolos — é o principal suporte pedagógico do rito.",
+      fonte: "Rituais Memphis-Misraim; tradição do 'trabalho do Quadro'."
+    }
+  ]
+},
+
+/* ========== NÍVEL 7 — OS RITOS E OBEDIÊNCIAS ========== */
+{
+  tema: "Os Ritos e Obediências",
+  perguntas: [
+    {
+      intro: "Dois termos costumam confundir-se no vocabulário maçônico — mas designam realidades distintas e complementares.",
+      pergunta: "Um 'Rito' maçônico é:",
+      opcoes: [
+        "Um conjunto estruturado de rituais, graus e ensinamentos",
+        "Uma cerimônia única de iniciação",
+        "Uma ordem secreta paralela às Lojas",
+        "Um livro sagrado específico"
+      ],
+      correta: 0,
+      explicacao: "Rito = sistema iniciático completo: sequência de graus, rituais próprios, simbolismo, doutrina esotérica. Ex.: Memphis-Misraim, REAA, York, Rito Francês, Sueco etc.",
+      fonte: "Ragon, 'Ortodoxia Maçônica'; Mackey, 'Encyclopedia of Freemasonry'."
+    },
+    {
+      intro: "Enquanto o Rito é doutrinal, outra instância administra a prática — e o termo tem raiz eclesiástica.",
+      pergunta: "Uma 'Obediência' maçônica é:",
+      opcoes: [
+        "A organização/federação que administra Lojas e preserva um Rito",
+        "Um juramento individual específico",
+        "Um cargo formal dentro da Loja",
+        "Um grau muito elevado da hierarquia"
+      ],
+      correta: 0,
+      explicacao: "Obediência = estrutura administrativa (Grande Oriente, Grande Loja, Grão Priorado etc.) que reúne Lojas sob uma Constituição comum. Pode praticar um ou mais ritos.",
+      fonte: "Luis Marcos, 'Las Obediencias Masónicas'; Documentação histórica comparada."
+    },
+    {
+      intro: "Memphis-Misraim é conhecido justamente pela extensão impressionante de sua escala iniciática.",
+      pergunta: "O Rito de Memphis-Misraim, em sua forma completa, trabalha com:",
+      opcoes: [
+        "95 graus (podendo chegar a 99 em algumas versões)",
+        "33 graus apenas, como o REAA",
+        "7 graus apenas",
+        "3 graus simbólicos apenas"
+      ],
+      correta: 0,
+      explicacao: "A escala completa de Memphis-Misraim tem 90 graus (mais 3 administrativos, totalizando 95-99 conforme a linha). Dividem-se em Ordens Simbólica, Filosófica, Hermética e Mística.",
+      fonte: "Gastone Ventura, 'I Riti Massonici di Misraïm e Memphis'; Robert Ambelain."
+    },
+    {
+      intro: "A fonte declarada da inspiração deste rito o separa de muitas outras tradições maçônicas.",
+      pergunta: "O Rito de Memphis-Misraim reivindica inspiração principal em:",
+      opcoes: [
+        "Os mistérios egípcios e a tradição hermética",
+        "A cavalaria templária exclusivamente",
+        "O judaísmo cabalístico apenas",
+        "O cristianismo medieval latino"
+      ],
+      correta: 0,
+      explicacao: "Memphis-Misraim é o rito 'egípcio' por excelência: reivindica descendência dos mistérios de Ísis e Osíris, integrando hermetismo, alquimia, kabbalah, gnose e teurgia.",
+      fonte: "Marconis de Nègre, 'Le Sanctuaire de Memphis'; Ambelain, 'Cérémonies et Rituels de la Maçonnerie Symbolique'."
+    },
+    {
+      intro: "O Rito de Memphis em sua forma moderna é associado ao trabalho de um homem específico, no século XIX francês.",
+      pergunta: "Quem é considerado o organizador do Rito de Memphis moderno?",
+      opcoes: [
+        "Jacques-Étienne Marconis de Nègre (séc. XIX)",
+        "Albert Pike",
+        "Andrew Michael Ramsay",
+        "Elias Ashmole"
+      ],
+      correta: 0,
+      explicacao: "Marconis de Nègre organizou e difundiu o Rito de Memphis a partir de 1838, reivindicando continuidade com o Rito de Misraim (que vinha de Cagliostro/Bédarride) e com tradições egípcias.",
+      fonte: "Marconis de Nègre; G. Ventura, 'Misraim e Memphis'."
+    },
+    {
+      intro: "Os dois ritos irmãos — Memphis e Misraim — tiveram existência separada antes de se unirem em um único sistema.",
+      pergunta: "Os Ritos de Memphis e de Misraim foram fundidos principalmente por:",
+      opcoes: [
+        "John Yarker (séc. XIX) e sucessivamente reformulado por Reuss, Papus e outros",
+        "Napoleão Bonaparte, por decreto imperial",
+        "Albert Pike, ao reformar o REAA",
+        "Cagliostro, no séc. XVIII"
+      ],
+      correta: 0,
+      explicacao: "Yarker unificou ambos os ritos na Inglaterra (1881) e os transmitiu a Theodor Reuss, Papus e John Yarker Jr. Papus introduziu o rito unido na França. Cagliostro é anterior — está na raiz de Misraim.",
+      fonte: "Papus, 'Le Martinisme'; Reuss, correspondência; G. Ventura."
+    },
+    {
+      intro: "A relação entre Rito e Obediência é mais flexível do que muitos imaginam.",
+      pergunta: "Uma Obediência pode:",
+      opcoes: [
+        "Praticar mais de um Rito em suas Lojas",
+        "Adotar apenas um Rito, sem exceção possível",
+        "Ser a mesma coisa que um Rito",
+        "Funcionar sem qualquer Rito definido"
+      ],
+      correta: 0,
+      explicacao: "É comum: o Grande Oriente do Brasil, p.ex., abriga Lojas em REAA, REAA + Rito Moderno, Memphis-Misraim (quando reconhecido), York etc. A Obediência é a 'casa', o Rito é a 'escola'.",
+      fonte: "Constituições de diversas Obediências brasileiras e francesas."
+    },
+    {
+      intro: "Apesar das diferenças entre ritos, há uma base comum universal nos primeiros graus.",
+      pergunta: "Em quase todos os ritos, os três graus simbólicos (azuis) são:",
+      opcoes: [
+        "Aprendiz, Companheiro e Mestre",
+        "Neófito, Iniciado e Sacerdote",
+        "Discípulo, Adepto e Mago",
+        "Pupilo, Oficial e Venerável"
+      ],
+      correta: 0,
+      explicacao: "Os três graus simbólicos são o núcleo comum de praticamente toda a Maçonaria regular. É neles que se dá a iniciação propriamente dita — os graus superiores são 'desdobramentos' doutrinais.",
+      fonte: "Constituições de Anderson (1723); praxe universal maçônica."
+    },
+    {
+      intro: "A regularidade entre diferentes obediências se dá por um processo formal de reconhecimento mútuo.",
+      pergunta: "Duas Obediências são ditas 'em amizade' quando:",
+      opcoes: [
+        "Reconhecem mutuamente a regularidade de suas iniciações",
+        "Compartilham o mesmo templo físico",
+        "Usam os mesmos rituais literalmente",
+        "Têm o mesmo Grão-Mestre"
+      ],
+      correta: 0,
+      explicacao: "'Amizade' ou 'tratado de amizade' significa reconhecimento mútuo: os Irmãos de uma podem visitar a outra, considera-se válida a iniciação recíproca. Não implica fusão nem uniformização ritual.",
+      fonte: "Constituições de Obediências; Manual de Landmarks."
+    },
+    {
+      intro: "Mesmo entre as obediências que admitem simbolismo esotérico, Memphis-Misraim se destaca por algo particular.",
+      pergunta: "Uma característica do Rito de Memphis-Misraim que o distingue de muitos outros é:",
+      opcoes: [
+        "A integração explícita do hermetismo, alquimia, kabbalah e teurgia",
+        "A negação de qualquer esoterismo",
+        "A restrição a membros de uma única religião",
+        "A ausência total de juramentos"
+      ],
+      correta: 0,
+      explicacao: "Memphis-Misraim é abertamente esotérico-operativo. Seus graus elevados aprofundam hermetismo, teurgia, magia cerimonial e mística — em diálogo com os mistérios egípcios, gregos e gnósticos.",
+      fonte: "Ambelain, 'Cérémonies et Rituels'; Jean-Pascal Ruggiu; G. Ventura."
+    }
+  ]
+},
+
+/* ========== NÍVEL 8 — NÍVEIS DE ELEVAÇÃO DA CONSCIÊNCIA ========== */
+{
+  tema: "Níveis de Elevação da Consciência",
+  perguntas: [
+    {
+      intro: "A tradição hermética não vê o ser humano como monobloco — divide-o em planos sobrepostos de existência.",
+      pergunta: "Na tradição hermética e maçônica esotérica, o ser humano participa de três mundos:",
+      opcoes: [
+        "Físico, psíquico (anímico) e espiritual",
+        "Céu, terra e inferno",
+        "Natural, artificial e divino",
+        "Oriente, Meio e Ocidente"
+      ],
+      correta: 0,
+      explicacao: "Corpo (físico), alma (psique/emoções/imaginação) e espírito (nous/pneuma). Cada 'mundo' tem suas leis — e o caminho iniciático consiste em harmonizá-los.",
+      fonte: "Corpus Hermeticum; Paulo, 1 Ts 5,23; Plotino, Enéadas."
+    },
+    {
+      intro: "A tríade humana encontra correspondência exata na tríade fundamental da alquimia.",
+      pergunta: "A tríade corpo-alma-espírito corresponde, na alquimia, a:",
+      opcoes: [
+        "Sal, Enxofre e Mercúrio",
+        "Compasso, Esquadro e Malhete",
+        "Jakin, Boaz e Templo",
+        "Aprendiz, Companheiro e Mestre"
+      ],
+      correta: 0,
+      explicacao: "Sal (corpo/princípio fixo), Enxofre (alma/princípio ígneo) e Mercúrio (espírito/princípio volátil). A Grande Obra é reconciliar os três num só — 'O Enxofre de Ouro'.",
+      fonte: "Paracelso; Basílio Valentino; Jung, 'Psicologia e Alquimia'."
+    },
+    {
+      intro: "Tradições orientais e teosóficas vão além dos três planos clássicos, identificando subdivisões mais finas.",
+      pergunta: "Quantos 'véus' ou níveis de consciência costuma descrever a tradição esotérica (incluindo hermetismo e teosofia)?",
+      opcoes: [
+        "Sete",
+        "Três",
+        "Doze",
+        "Quatro"
+      ],
+      correta: 0,
+      explicacao: "Sete é número recorrente: sete planetas clássicos, sete chakras (na adaptação ocidental), sete corpos na teosofia (físico, etérico, astral, mental inferior, mental superior, búdico, átmico).",
+      fonte: "Blavatsky, 'Doutrina Secreta'; Alice Bailey; Corpus Hermeticum."
+    },
+    {
+      intro: "O Caibalion, compêndio hermético moderno, abre seus Sete Princípios com uma afirmação radical sobre a natureza do real.",
+      pergunta: "O primeiro princípio do Caibalion ('O TODO é Mente') ensina que:",
+      opcoes: [
+        "O universo é mental — a realidade tem fundamento na consciência",
+        "A mente humana é superior ao universo",
+        "A matéria simplesmente não existe",
+        "Todos os seres pensam exatamente igual"
+      ],
+      correta: 0,
+      explicacao: "'Mentalismo': o cosmos emerge de uma Consciência infinita. Não nega a matéria — afirma que ela é mental em última instância. É a base da teurgia e da magia hermética.",
+      fonte: "'O Caibalion' (Three Initiates, 1908)."
+    },
+    {
+      intro: "Entre o plano físico e o plano espiritual há uma região intermediária — campo da imaginação e dos sonhos.",
+      pergunta: "O chamado 'Plano Astral' corresponde a:",
+      opcoes: [
+        "O plano das emoções, desejos e imagens oníricas — ponte entre físico e espiritual",
+        "O plano físico dos astros (estrelas reais)",
+        "Um castigo do pós-morte",
+        "O inferno teológico"
+      ],
+      correta: 0,
+      explicacao: "Astral = do latim 'astrum' (estrela/luz), mas no sentido hermético refere-se ao plano sutil das emoções, imagens, formas-pensamento e sonhos. É onde opera a imaginação ativa.",
+      fonte: "Paracelso; Éliphas Lévi, 'Dogma e Ritual de Alta Magia'."
+    },
+    {
+      intro: "A imaginação, banalizada na modernidade, é na tradição iniciática um órgão de percepção.",
+      pergunta: "A 'imaginação criadora' (ou 'imaginação ativa') é:",
+      opcoes: [
+        "Faculdade espiritual de percepção dos mundos sutis, distinta da fantasia",
+        "Mero devaneio infantil sem valor",
+        "Uma doença patológica da alma",
+        "Sinônimo exato de fantasia e ilusão"
+      ],
+      correta: 0,
+      explicacao: "Henry Corbin distinguiu imaginatio vera (órgão de conhecimento do 'mundus imaginalis') de imaginatio phantastica (fantasia subjetiva). Paracelso já o afirmava. É ferramenta de teurgia.",
+      fonte: "Henry Corbin, 'Mundus Imaginalis'; Paracelso."
+    },
+    {
+      intro: "O caminho iniciático, em quase todas as tradições, segue uma estrutura tripartite clássica.",
+      pergunta: "Na tradição iniciática (incluindo Memphis-Misraim), a elevação da consciência se dá por:",
+      opcoes: [
+        "Purificação, iluminação e união/realização",
+        "Memorização de rituais apenas",
+        "Pagamento de mensalidades",
+        "Nomeação a cargos elevados"
+      ],
+      correta: 0,
+      explicacao: "Via purgativa, iluminativa e unitiva. É a estrutura encontrada em Dionísio Areopagita (cristão), nos mistérios gregos, na Kabbalah (yirá-ahavá-dvekut) e na mística islâmica (sharia-tariqa-haqiqa).",
+      fonte: "Dionísio Areopagita; Evelyn Underhill, 'Misticismo'; tradição comparada."
+    },
+    {
+      intro: "Uma palavra grega sintetiza o tipo de saber que o iniciado busca — saber que não é acadêmico.",
+      pergunta: "'Gnose' significa originalmente:",
+      opcoes: [
+        "Conhecimento direto, experiencial, do divino/real",
+        "Negação do mundo material",
+        "Ciência específica das estrelas",
+        "Exercício físico ritual"
+      ],
+      correta: 0,
+      explicacao: "Gnōsis (γνῶσις) = conhecimento direto, por contato/união, distinto de epistēmē (conhecimento teórico). É o saber transformador, que muda quem sabe.",
+      fonte: "Corpus Hermeticum; evangelhos gnósticos (Nag Hammadi); Jean Doresse, 'Les Livres Secrets des Gnostiques'."
+    },
+    {
+      intro: "Uma palavra grega ecoa desde os pré-socráticos até o Evangelho de João, designando o princípio que ordena o real.",
+      pergunta: "O 'Logos' na tradição hermético-cristã é:",
+      opcoes: [
+        "O Verbo — princípio criador e ordenador do cosmos",
+        "Um tipo específico de livro sagrado",
+        "A palavra secreta de um grau",
+        "Apenas a lógica aristotélica"
+      ],
+      correta: 0,
+      explicacao: "Logos = razão, palavra, princípio ordenador. Em Heráclito, é o fogo-lei cósmico; em Filon, mediador entre Deus e o mundo; em João 1:1, é o próprio Deus criador. Meio de acesso do alto ao baixo.",
+      fonte: "Heráclito, fragmentos; Filon de Alexandria; Evangelho de João, prólogo."
+    },
+    {
+      intro: "Um estado de consciência aparece transversalmente em tradições meditativas orientais e ocidentais.",
+      pergunta: "Atingir a 'consciência testemunha' (comum ao Vedanta, ao hermetismo e ao estoicismo) significa:",
+      opcoes: [
+        "Observar os próprios pensamentos e emoções sem identificação reativa",
+        "Vigiar o comportamento dos outros Irmãos",
+        "Testemunhar formalmente em tribunais",
+        "Comparecer a muitas sessões da Loja"
+      ],
+      correta: 0,
+      explicacao: "É a prática de perceber pensamentos e emoções como fenômenos que passam, sem se confundir com eles. Vedanta chama 'sākṣī'; estoicos, 'prosochē'; hermetistas, 'vigilância'.",
+      fonte: "Upanishads; Marco Aurélio, 'Meditações'; Pierre Hadot, 'Exercícios Espirituais'."
+    }
+  ]
+},
+
+/* ========== NÍVEL 9 — SÍMBOLOS E SIMBOLISMO ========== */
+{
+  tema: "Símbolos e Simbolismo",
+  perguntas: [
+    {
+      intro: "Uma definição bem precisa do que é um símbolo é fundamental — porque o iniciático trabalha quase inteiramente com eles.",
+      pergunta: "Em tradições iniciáticas, o símbolo é:",
+      opcoes: [
+        "Ponte entre o visível e o invisível — carrega significado além do signo",
+        "Apenas uma imagem decorativa bonita",
+        "Sinônimo exato de alegoria",
+        "Escrita codificada para esconder segredos"
+      ],
+      correta: 0,
+      explicacao: "Símbolo (do grego symbállein, 'pôr junto') une duas realidades: a visível e a invisível. Diferente da alegoria (que ilustra uma ideia definida), o símbolo é aberto — fala ao inconsciente e se desdobra.",
+      fonte: "Mircea Eliade, 'Imagens e Símbolos'; Gilbert Durand, 'As Estruturas Antropológicas do Imaginário'."
+    },
+    {
+      intro: "Um dos mais antigos símbolos egípcios é um olho — mas não um olho qualquer.",
+      pergunta: "O Olho de Hórus (Udjat) no Egito antigo simboliza:",
+      opcoes: [
+        "Proteção, visão espiritual e restauração",
+        "Maldição contra os inimigos",
+        "Poder real exclusivamente",
+        "Morte certa anunciada"
+      ],
+      correta: 0,
+      explicacao: "Udjat ('o íntegro') — olho de Hórus arrancado por Seth e restaurado por Toth. Significa totalidade recomposta, proteção, cura. Seis partes do olho corresponderam a frações (1/2, 1/4, 1/8...).",
+      fonte: "R.A. Schwaller de Lubicz, 'O Templo do Homem'; 'Livro dos Mortos' egípcio."
+    },
+    {
+      intro: "Nenhum símbolo egípcio é tão universalmente reconhecido quanto este — cruz com alça circular.",
+      pergunta: "O Ankh (cruz ansata) egípcio simboliza:",
+      opcoes: [
+        "Vida — união do feminino (círculo) e do masculino (cruz/linha)",
+        "Apenas morte e ressurreição",
+        "Prisão da alma na matéria",
+        "Escravidão ritual"
+      ],
+      correta: 0,
+      explicacao: "Ankh (ꜥnḫ) = 'vida'. É o hieróglifo da vida eterna; carregado pelos deuses para o nariz do faraó (sopro vital). Simbolicamente, une o círculo (eterno/feminino) à cruz (manifesto/masculino).",
+      fonte: "Sir E.A. Wallis Budge, 'Egyptian Hieroglyphic Dictionary'; iconografia dos túmulos reais."
+    },
+    {
+      intro: "Uma estrela de cinco pontas inscrita em fogo aparece em vários graus — com significado muito preciso.",
+      pergunta: "O Pentagrama Flamejante (presente em graus maçônicos) simboliza:",
+      opcoes: [
+        "O microcosmo humano, a luz interior e o Verbo",
+        "A bandeira de uma nação",
+        "A chamada 'magia negra'",
+        "O selo do segredo"
+      ],
+      correta: 0,
+      explicacao: "Pentagrama = homem de braços abertos dentro da estrela (Leonardo, Agrippa). É o microcosmo, imagem/semelhança do macrocosmo. Em Memphis-Misraim, associa-se ao Verbo criador e à iluminação do iniciado.",
+      fonte: "Cornélio Agrippa, 'De Occulta Philosophia'; Éliphas Lévi."
+    },
+    {
+      intro: "A forma geométrica mais icônica do Egito tem, além do uso funerário, um significado iniciático preciso.",
+      pergunta: "A pirâmide egípcia, como símbolo iniciático, representa:",
+      opcoes: [
+        "A ascensão do múltiplo (base) ao uno (ápice) — caminho espiritual",
+        "Uma tumba, sem outro simbolismo",
+        "Uma fortaleza militar",
+        "Apenas residência real"
+      ],
+      correta: 0,
+      explicacao: "A base quadrada representa os quatro elementos/a multiplicidade; o ápice, o Um. Cada aresta é uma via ascensional. A pirâmide é geometria sagrada da unificação do ser.",
+      fonte: "Schwaller de Lubicz, 'O Rei da Teocracia Faraônica'; John Anthony West."
+    },
+    {
+      intro: "Um dos nomes do Sol egípcio está ligado à ideia de autotransformação — e inspirou o nome deste próprio jogo.",
+      pergunta: "O escaravelho sagrado (Khepri / Kheper) simboliza, no Egito antigo:",
+      opcoes: [
+        "Renascimento, transformação, autocriação",
+        "Pragas e infortúnios",
+        "Corrupção da matéria",
+        "Apenas um inseto comum"
+      ],
+      correta: 0,
+      explicacao: "Khepri é o sol nascente, o Sol que se autogera cada amanhecer. O verbo 'kheper' significa 'vir-a-ser', 'transformar-se'. O escaravelho rola sua bolinha como o sol rola no céu — ressuscita.",
+      fonte: "Jan Assmann, 'Ägyptische Hymnen und Gebete'; 'Textos das Pirâmides'."
+    },
+    {
+      intro: "Um bastão alado com serpentes entrelaçadas é atributo do deus-mensageiro da tradição greco-egípcia.",
+      pergunta: "O Caduceu de Hermes (duas serpentes entrelaçadas) simboliza:",
+      opcoes: [
+        "Equilíbrio de opostos e circulação das energias",
+        "Medicina moderna apenas",
+        "Comércio e dinheiro apenas",
+        "Inimigos a serem derrotados"
+      ],
+      correta: 0,
+      explicacao: "As duas serpentes (polaridades — ativa/passiva, solar/lunar) enrolam-se em torno do eixo vertical (caminho do meio). No topo, asas (liberação). Atributo de Hermes/Toth, mestre das travessias.",
+      fonte: "Tábua de Esmeralda; iconografia clássica; Manly P. Hall, 'The Secret Teachings of All Ages'."
+    },
+    {
+      intro: "Um dos mais antigos símbolos do mundo é uma serpente que forma um círculo consigo mesma.",
+      pergunta: "O Ouroboros (serpente que morde a própria cauda) simboliza:",
+      opcoes: [
+        "A unidade cíclica, o eterno retorno, o Todo-Uno",
+        "Um lutador contra si mesmo, em conflito",
+        "Alimento do alquimista",
+        "Uma doença do espírito"
+      ],
+      correta: 0,
+      explicacao: "O Ouroboros apareceu no papiro egípcio 'Enigma do Universo' (Chrysopoeia de Cleópatra) e na alquimia como 'hen to pan' (o Um é o Todo). Símbolo da unidade essencial dos opostos.",
+      fonte: "'Chrysopoeia de Cleópatra' (séc. III); Jung, 'Mysterium Coniunctionis'."
+    },
+    {
+      intro: "No centro de muitas lojas brilha uma única letra — com significados sobrepostos que o iniciado desdobra aos poucos.",
+      pergunta: "A letra 'G' presente em muitas lojas simboliza (entre outros):",
+      opcoes: [
+        "God / Geometria / Gnose — leituras sobrepostas",
+        "Unicamente 'God' em inglês",
+        "Apenas a sétima letra do alfabeto, sem simbolismo",
+        "O cargo de Grão-Mestre"
+      ],
+      correta: 0,
+      explicacao: "Originalmente ligada a 'Geometria' (ciência sagrada), depois 'God' (em contextos anglo-saxões), e esoterizada como 'Gnose', 'Generativo', 'Glória', 'Gerbet' etc. Em hebraico equivale ao yod, a 'centelha divina'.",
+      fonte: "Mackey; Boucher; tradições maçônicas comparadas."
+    },
+    {
+      intro: "Compreender como o símbolo age é talvez o ensinamento mais profundo do grau.",
+      pergunta: "Na iniciação, o símbolo funciona principalmente como:",
+      opcoes: [
+        "Instrumento de transformação — meditar sobre ele modifica quem medita",
+        "Decoração para impressionar profanos",
+        "Código secreto para esconder informações",
+        "Apenas sinal de pertencimento social"
+      ],
+      correta: 0,
+      explicacao: "O símbolo não é 'lido' uma vez — é frequentado. Quem medita sobre ele entra em ressonância com conteúdos profundos (arquétipos, dizia Jung). O símbolo transforma silenciosamente quem o contempla.",
+      fonte: "C.G. Jung, 'O Homem e Seus Símbolos'; René Guénon, 'Símbolos da Ciência Sagrada'."
+    }
+  ]
+},
+
+/* ========== NÍVEL 10 — ESTRUTURA DO SER ========== */
+{
+  tema: "Estrutura do Ser",
+  perguntas: [
+    {
+      intro: "A antropologia espiritual clássica divide o ser humano em três — e essa divisão atravessa as grandes tradições.",
+      pergunta: "Tradições esotéricas (incluindo Paulo em 1 Tessalonicenses 5,23) dividem o ser humano em:",
+      opcoes: [
+        "Soma (corpo), Psique (alma) e Pneuma (espírito)",
+        "Mente, fígado e rins",
+        "Razão, emoção e força",
+        "Passado, presente e futuro"
+      ],
+      correta: 0,
+      explicacao: "'Que todo o vosso espírito (pneuma), alma (psyche) e corpo (soma) seja plenamente conservado irrepreensível' (1Ts 5,23). Paulo reproduz a tripartição grega — também presente em Platão e Aristóteles.",
+      fonte: "Bíblia, 1 Ts 5,23; Platão, 'República'; Plotino, Enéadas."
+    },
+    {
+      intro: "A primeira camada é a mais óbvia — mas tem sua função e dignidade próprias.",
+      pergunta: "'Soma' (grego: corpo físico) é:",
+      opcoes: [
+        "O veículo material, sujeito ao tempo e à corrupção",
+        "A alma imortal",
+        "O espírito divino",
+        "A consciência pura"
+      ],
+      correta: 0,
+      explicacao: "O corpo é o 'veículo' (óchēma) — necessário à experiência encarnada, mas não é o que somos essencialmente. A tradição iniciática não o despreza: é templo, se bem cuidado.",
+      fonte: "Platão, 'Timeu'; tradição hermética."
+    },
+    {
+      intro: "Entre o corpo denso e o espírito luminoso há uma região intermediária — campo da personalidade e das emoções.",
+      pergunta: "'Psique' (alma) em sentido tradicional é:",
+      opcoes: [
+        "O campo dos afetos, imaginação, memória e personalidade",
+        "Apenas o pensamento racional",
+        "Idêntica ao corpo físico",
+        "Sinônimo de Deus"
+      ],
+      correta: 0,
+      explicacao: "Psique é 'tudo o que vive anímicamente' em nós: emoções, imaginação, memória, desejos, personalidade. Em grego, a palavra vem de psychein (respirar, soprar) — é nosso sopro vital-emocional.",
+      fonte: "Aristóteles, 'De Anima'; James Hillman, 'Re-imaginar a Psicologia'."
+    },
+    {
+      intro: "O ponto mais alto — e o mais sutil — do ser humano é o que o liga diretamente à Origem.",
+      pergunta: "'Pneuma' (espírito) é:",
+      opcoes: [
+        "O princípio divino ou imortal no ser humano — sopro do Alto",
+        "O corpo respiratório (pulmões)",
+        "Emoção exaltada temporária",
+        "Um fantasma"
+      ],
+      correta: 0,
+      explicacao: "Pneuma (grego) = espírito / sopro divino. Corresponde ao 'Atman' hindu, ao 'Nous' plotiniano, ao 'rûah' hebraico. É a centelha imortal — o que em nós é 'imagem e semelhança'.",
+      fonte: "Gênesis 2:7 (ruach); Plotino, Enéadas; Corpus Hermeticum."
+    },
+    {
+      intro: "A kabbalah hebraica refina ainda mais esta divisão, identificando pelo menos três níveis na alma.",
+      pergunta: "A tradição cabalística divide a alma em partes — as três mais citadas são:",
+      opcoes: [
+        "Nefesh, Ruach e Neshamah",
+        "Chesed, Gevurah e Tiferet (sefirot)",
+        "Malchut, Yesod e Hod (sefirot)",
+        "Elohim, Adonai e YHVH (nomes divinos)"
+      ],
+      correta: 0,
+      explicacao: "Há cinco partes (Nefesh, Ruach, Neshamah, Chayah, Yechidah), mas as três primeiras são o coração do ensinamento: alma vital, alma moral/mental e alma espiritual superior.",
+      fonte: "Zohar; Gershom Scholem, 'Kabbalah'; Aryeh Kaplan, 'Sefer Yetzirah'."
+    },
+    {
+      intro: "A parte mais 'baixa' da alma, na Kabbalah, não é desprezível — é a que liga ao corpo e torna possível a vida.",
+      pergunta: "Na Kabbalah, NEFESH corresponde a:",
+      opcoes: [
+        "Alma vital/animal, ligada ao corpo e aos instintos",
+        "Espírito superior transcendente",
+        "Consciência divina direta",
+        "O próprio corpo físico"
+      ],
+      correta: 0,
+      explicacao: "Nefesh (נפש) = alma vital, presente em todo ser vivo. Ligada à respiração (nefesh = 'sopro'), aos instintos e sensações. Em humanos, é o ponto de contato alma-corpo.",
+      fonte: "Torah (Gn 2:7); Zohar; Kaplan."
+    },
+    {
+      intro: "No topo da hierarquia kabbalística da alma, encontra-se a centelha mais pura — a que mais reflete o divino.",
+      pergunta: "NESHAMAH corresponde a:",
+      opcoes: [
+        "Alma superior, centelha divina, intelecto espiritual",
+        "Corpo material denso",
+        "Alma dos animais",
+        "Memória ancestral dos antepassados"
+      ],
+      correta: 0,
+      explicacao: "Neshamah (נשמה) é o sopro divino 'insuflado' em Adão (Gn 2:7). É o intelecto superior, capacidade de conhecer Deus. Em cada ser humano, uma centelha singular.",
+      fonte: "Torah, Gênesis 2:7; Zohar; Scholem, 'As Grandes Correntes da Mística Judaica'."
+    },
+    {
+      intro: "A tradição egípcia, refinadíssima, divide o ser humano em sete ou nove partes — das quais algumas se destacam.",
+      pergunta: "A tradição egípcia descreve o ser humano em várias partes, entre as quais:",
+      opcoes: [
+        "Ka (duplo vital), Ba (alma) e Akh (espírito glorificado)",
+        "Apenas corpo e alma, em divisão binária",
+        "Apenas corpo e mente",
+        "Corpo, sombra e nome — sem mais nada"
+      ],
+      correta: 0,
+      explicacao: "Os egípcios distinguiam: Khat (corpo), Ka (duplo/força vital), Ba (alma-personalidade, representada como pássaro), Akh (espírito luminoso pós-morte), Sheut (sombra), Ren (nome), Ib (coração) e outros.",
+      fonte: "Jan Assmann, 'Morte e Salvação no Antigo Egito'; 'Livro dos Mortos'; Schwaller de Lubicz."
+    },
+    {
+      intro: "Uma das palavras egípcias mais intraduzíveis designa a força vital que anima o ser — e que continua a existir mesmo após a morte.",
+      pergunta: "No Egito antigo, o 'Ka' é:",
+      opcoes: [
+        "A força vital que anima o corpo — um duplo energético",
+        "O corpo morto (múmia)",
+        "A punição pós-morte",
+        "A tumba física"
+      ],
+      correta: 0,
+      explicacao: "Ka é o 'duplo' — recebido do deus criador ao nascer. Continua existindo após a morte e precisa ser alimentado (oferendas). Lembra os conceitos orientais de prana/chi, e o 'corpo etérico' do ocultismo.",
+      fonte: "Jan Assmann; 'Textos das Pirâmides'; Schwaller de Lubicz."
+    },
+    {
+      intro: "No fim de tudo, o sentido de estudar a estrutura do Ser não é erudito — é prático, é iniciático.",
+      pergunta: "Compreender a estrutura do Ser serve ao Aprendiz principalmente para:",
+      opcoes: [
+        "Identificar os diferentes planos em que deve trabalhar sua transformação",
+        "Decorar trivialidades para impressionar",
+        "Adquirir poderes sobrenaturais",
+        "Passar em provas teóricas apenas"
+      ],
+      correta: 0,
+      explicacao: "Se o ser é tríplice (ou séptuplo), o trabalho iniciático é também diferenciado: purifica-se o corpo (higiene, sobriedade); trabalha-se a alma (vícios, emoções); cultiva-se o espírito (silêncio, meditação). Sem esse mapa, o Aprendiz lapida no escuro.",
+      fonte: "Tradição esotérica do Rito de Memphis-Misraim; Robert Ambelain, 'Cérémonies et Rituels'."
+    }
+  ]
+}
+
+]; // fim do banco de perguntas — 10 níveis × 10 perguntas
+</script>
+
+</body>
+</html>
